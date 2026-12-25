@@ -1,0 +1,17 @@
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Y1 (beban pemanas)} & \multicolumn{4}{c}{Y2 (beban pendingin)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Model & Holdout & RCV & LOSO & Rasio & Holdout & RCV & LOSO & Rasio \\
+\midrule
+Dummy & 10,238 & 10,096 & 10,919 & 1,08 & 9,666 & 9,521 & 10,306 & 1,08 \\
+\midrule
+Linear & 2,872 & 2,829 & 4,723 & 1,67 & 3,120 & 3,205 & 5,304 & 1,66 \\
+Ridge & 2,874 & 2,828 & 4,256 & 1,50 & 3,122 & 3,205 & 4,654 & 1,45 \\
+SVR & 1,066 & 1,033 & \textbf{4,248} & 4,11 & 1,549 & 1,406 & 4,492 & 3,20 \\
+RF & 0,529 & 0,503 & 6,327 & 12,57 & 1,664 & 1,514 & 6,246 & 4,13 \\
+XGBoost & \textbf{0,379} & \textbf{0,330} & 5,875 & 17,82 & 1,203 & \textbf{0,693} & 6,130 & 8,85 \\
+MLP & 0,460 & 0,456 & 12,331 & 27,07 & \textbf{0,693} & 0,724 & 7,631 & 10,54 \\
+EBM & 1,101 & 1,047 & 4,358 & 4,16 & 1,857 & 1,784 & \textbf{4,256} & 2,39 \\
+\bottomrule
+\end{tabular}

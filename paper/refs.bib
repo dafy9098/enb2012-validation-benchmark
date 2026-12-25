@@ -1,0 +1,232 @@
+%% DAFTAR PUSTAKA. Dicek ulang lewat web pada 23 Desember 2026 (rincian: pemeriksaan_referensi.md).
+%% Yang dicek: judul, penulis, wadah terbit, volume, halaman, DOI, dan klaim yang dipakai laporan.
+%% Pemeriksaan itu dibaca lewat alat yang meringkas halaman web, BUKAN oleh manusia.
+%% Aturan dosen: jangan mengutip paper yang belum dibaca manusia. Setiap entri tetap harus
+%% dicocokkan dengan PDF-nya oleh anggota tim sebelum laporan dikumpulkan.
+%% Kolom annote tidak tercetak.
+
+%% ---- Data dan studi ENB2012 (tabel perbandingan) ----
+@article{tsanas2012,
+  author  = {Tsanas, Athanasios and Xifara, Angeliki},
+  title   = {Accurate quantitative estimation of energy performance of residential buildings using statistical machine learning tools},
+  journal = {Energy and Buildings},
+  volume  = {49},
+  pages   = {560--567},
+  year    = {2012},
+  doi     = {10.1016/j.enbuild.2012.03.003},
+  annote  = {Dicek 23 Des 2026: judul, volume, halaman, DOI cocok di Structurae, OpenML, dan halaman UCI. Halaman penerbit tidak bisa dibuka lewat alat; artikel berbayar dan belum dibaca siapa pun di tim. Baca sebelum mengutip klaim apa pun tentang desain datanya.}
+}
+
+@misc{uci2012,
+  author       = {Tsanas, Athanasios and Xifara, Angeliki},
+  title        = {Energy Efficiency},
+  howpublished = {UCI Machine Learning Repository},
+  year         = {2012},
+  note         = {Dataset id 242. \url{https://doi.org/10.24432/C51307}},
+  annote       = {Dicek 23 Des 2026: halaman UCI terbuka normal. Cocok: 768 sampel, 8 fitur, 12 bentuk (Ecotect), tanpa nilai hilang, DOI 10.24432/C51307, dikontribusikan 29 Nov 2012, kolom satuan kosong. Kata residensial hanya ada pada judul artikel Tsanas dan Xifara, tidak pada deskripsi dataset. Halaman memakai kata bentuk untuk 12 bentuk dasar dan, di kalimat lain, untuk 768 konfigurasi.}
+}
+
+@article{bui2019,
+  author  = {Bui, Dieu Tien and Moayedi, Hossein and Anastasios, Dounis and Foong, Loke Kok},
+  title   = {Predicting Heating and Cooling Loads in Energy-Efficient Buildings Using Two Hybrid Intelligent Models},
+  journal = {Applied Sciences},
+  volume  = {9},
+  number  = {17},
+  pages   = {3543},
+  year    = {2019},
+  doi     = {10.3390/app9173543},
+  annote  = {Dicek 23 Des 2026 pada teks lengkap MDPI (lewat alat): metadata cocok, terbit 29 Agu 2019; split acak 80/20 (614/154); tuning coba-coba; tidak ada uji atau run ulang yang disebut. Penulis ketiga tertulis Dounis Anastasios di halaman MDPI dan DOAJ; urutan nama belum jelas, cek PDF. PDF belum dibaca manusia.}
+}
+
+@article{sajjad2020,
+  author  = {Sajjad, Muhammad and Khan, Samee Ullah and Khan, Noman and Haq, Ijaz Ul and Ullah, Amin and Lee, Mi Young and Baik, Sung Wook},
+  title   = {Towards Efficient Building Designing: Heating and Cooling Load Prediction via Multi-Output Model},
+  journal = {Sensors},
+  volume  = {20},
+  number  = {22},
+  pages   = {6419},
+  year    = {2020},
+  doi     = {10.3390/s20226419},
+  annote  = {Dicek 23 Des 2026 pada teks PMC (lewat alat): penulis, judul, DOI, tanggal 10 Nov 2020 cocok. Jurnal, volume, nomor tidak tertulis di teks PMC tetapi cocok di MDPI, DOAJ, dan dblp. Uraian 10-fold tidak konsisten (sepuluh bagian, lalu sepuluh bagian latih); jumlah sampel 768 dan 720 sama-sama muncul; metrik GRU pada skala ternormalisasi. Dokumen 01 dan 03 di repo menulis Haq dkk.; penulis pertama yang benar Sajjad (Ijaz Ul Haq penulis keempat). PDF belum dibaca manusia.}
+}
+
+@article{chaganti2022,
+  author  = {Chaganti, Rajasekhar and Rustam, Furqan and Daghriri, Talal and de la Torre D{\'\i}ez, Isabel and Vidal Maz{\'o}n, Juan Luis and Rodr{\'\i}guez, Carmen Lili and Ashraf, Imran},
+  title   = {Building Heating and Cooling Load Prediction Using Ensemble Machine Learning Model},
+  journal = {Sensors},
+  volume  = {22},
+  number  = {19},
+  pages   = {7692},
+  year    = {2022},
+  doi     = {10.3390/s22197692},
+  annote  = {Dicek 23 Des 2026 pada teks PMC (alat membaca 100.000 dari 133.487 karakter): metadata cocok, terbit 10 Okt 2022. Angka dalam makalah tidak konsisten (abstrak R2 0,999 pemanasan, Tabel 6 dan 9 menulis 0,998; pendinginan 0,997 pada Tabel 4 tetapi 0,971 pada teks Bagian 4.1). Laporan kami tidak mengutip angka itu.}
+}
+
+@article{keles2025,
+  author  = {Kele{\c{s}}, M{\"u}mine Kaya and Kele{\c{s}}, Abdullah Emre and Kavak, Elif and G{\'o}recki, Jaros{\l}aw},
+  title   = {Comparison of Nature-Inspired Optimization Models and Robust Machine-Learning Approaches in Predicting the Sustainable Building Energy Consumption: Case of Multivariate Energy Performance Dataset},
+  journal = {Sustainability},
+  volume  = {17},
+  number  = {23},
+  pages   = {10718},
+  year    = {2025},
+  doi     = {10.3390/su172310718},
+  annote  = {Dicek 23 Des 2026 pada teks MDPI (alat membaca 100.000 dari 156.673 karakter): metadata cocok, terbit 30 Nov 2025. Hasil dan kesimpulan tidak konsisten soal model terbaik Y2 (CatBoost di hasil, XGBoost di kesimpulan). Laporan hanya mengutip desain evaluasinya (acak 80/20, parameter bawaan).}
+}
+
+@article{ansar2025,
+  author  = {Ansar, Talha and Ashraf, Waqar Muhammad},
+  title   = {Comparison of {Kolmogorov--Arnold} Networks and Multi-Layer Perceptron for modelling and optimisation analysis of energy systems},
+  journal = {Energy and AI},
+  volume  = {20},
+  pages   = {100473},
+  year    = {2025},
+  doi     = {10.1016/j.egyai.2025.100473},
+  annote  = {Dicek 23 Des 2026 pada PDF UCL (lewat alat): metadata dan DOI cocok, daring 16 Jan 2025. Alat dua kali melaporkan bahwa hyperparameter dipilih lewat RMSE pada data uji tanpa split validasi (HyperOpt dengan TPE, jumlah percobaan tidak disebut). Klaim itu TIDAK dipakai di laporan; manusia harus membaca bagian HyperOpt pada metodologi sebelum menuliskannya. Makalah juga memuat studi kasus pembangkit listrik.}
+}
+
+@misc{wang2026cfnn,
+  author       = {Wang, Chao and Zhou, Xuancheng and Hou, Ruilin and Cheng, Xiaoyu and Ding, Ruiyi},
+  title        = {{CFNN}: Continued Fraction Neural Network},
+  howpublished = {arXiv:2603.20634},
+  year         = {2026},
+  annote       = {Dicek 23 Des 2026: judul dan lima penulis cocok (Shanghai University), diajukan 21 Mar 2026. Teks HTML v1 (lewat alat): 768 sampel, 10 split acak 65:5:30, uji-t berpasangan dengan koreksi Bonferroni; target (pemanasan atau pendinginan) tidak disebut; tuning tidak disebut untuk dataset ini. Cek versi final.}
+}
+
+@misc{alazazi2026,
+  author       = {Al-Azazi, Saleem Ahmed},
+  title        = {Explainable multi-output ensemble learning for early-stage prediction of building heating and cooling loads},
+  howpublished = {Preprint, Research Square, versi 1},
+  year         = {2026},
+  note         = {Belum ditelaah sejawat. \url{https://doi.org/10.21203/rs.3.rs-9024272/v1}},
+  annote       = {Dicek 23 Des 2026 pada halaman Research Square dan Sciety: judul, satu penulis, versi 1 tanggal 12 Mar 2026, DOI cocok; belum ditelaah sejawat; jurnal tujuan tidak disebut di halaman (berkas suplemen pada pencarian awal menyebut Asian Journal of Civil Engineering; tidak diverifikasi, tidak dipakai). Isi (lewat alat): 80/20 seed 42, 5-fold CV pada data latih, tanpa pencarian hyperparameter (RF 250 pohon, ET 400 pohon), tanpa uji formal, tanpa validasi per bentuk. Klaim dari riset awal (Scientific Reports, validasi berkelompok, R2 turun ke 0,716) tidak ditemukan dan TIDAK dipakai.}
+}
+
+@article{yosephine2026,
+  author  = {Yosephine, Nuki Pujiani and Putri, Fayza Nayla Riyana and Abdillah, Zamrud Mahfur and Prasetyani, Marita},
+  title   = {Accuracy-Efficiency Benchmarking of Lightweight Machine Learning Models for Building Heating and Cooling Load Prediction},
+  journal = {Journal of Computing and Smart Ecosystems},
+  volume  = {2},
+  number  = {1},
+  year    = {2026},
+  doi     = {10.26714/jcase.v2i1.1287},
+  annote  = {Dicek 23 Des 2026 pada halaman artikel dan PDF J-CaSE (lewat alat): judul dan empat penulis cocok; Vol 2 No 1 (2026). Halaman landing PDF (view/1287/1551) nyaris kosong; teks terbaca lewat tautan unduh. DOI berbeda: halaman jurnal 10.26714/jcase.v2i1.1287, PDF 10.14710/JCASE.vol2.iss1.1287; dipakai DOI halaman jurnal, cek mana yang bisa dibuka. Halaman jurnal tidak menyebut halaman; kaki PDF menulis 93-103 tetapi kepalanya masih placeholder PP-PP, jadi halaman tidak dicantumkan. Tanggal di halaman: terbit 30 Jun 2026, metadata lain 30 Agu dan 22 Okt 2026. Nama jurnal: Ecosystems (halaman) vs Ecosystem (PDF).}
+}
+
+@article{atici2025,
+  author  = {At{\i}c{\i}, Sinan and Tuna, G{\"u}rkan},
+  title   = {Comparative Evaluation of Regression Models for Building Energy Efficiency Assessment Based on Heating and Cooling Load Requirements},
+  journal = {K{\i}rklareli University Journal of Engineering and Science},
+  volume  = {11},
+  number  = {2},
+  pages   = {283--303},
+  year    = {2025},
+  doi     = {10.34186/klujes.1804525},
+  annote  = {Dicek 23 Des 2026 pada PDF DergiPark (lewat alat): judul, penulis, volume, halaman, DOI cocok; diterima 15 Okt 2025, disetujui 5 Des 2025, terbit 20 Des 2025. Isi cocok dengan Tabel 1 dan dengan angka pemanasan SVR (RMSE 0,46; R2 0,99) serta catatan bahwa bangunan nyata perlu validasi data empiris.}
+}
+
+@article{dal2026,
+  author  = {Dal, S{\"u}leyman},
+  title   = {Predicting Building Heating and Cooling Loads Using Hyperparameter Optimization and {SHAP} Based Explainable Machine Learning},
+  journal = {European Journal of Technique (EJT), publikasi daring awal, 14 November 2026},
+  year    = {2026},
+  doi     = {10.36222/ejt.2074512},
+  annote  = {Dicek 23 Des 2026: halaman DergiPark hanya menampilkan abstrak; tombol PDF tidak menampilkan URL, jadi teks lengkap tidak terbaca (split dan jumlah iterasi tidak bisa dicek). Cocok: judul, DOI, daring awal 14 Nov 2026 (diajukan 30 Okt, diterima 10 Nov 2026), RMSE pemanasan 0,34048 dan R2 0,99889 setelah tuning. Halaman juga memuat label Year 2025 pada kolom terbitan, tampaknya sisa kesalahan; semua tanggal lain 2026. Nama depan Suleyman dari kutipan Chicago di halaman.}
+}
+
+@article{hong2026,
+  author  = {Hong, Tianzhen and Li, Han},
+  title   = {Good practices for documenting {AI}-based studies on energy and buildings},
+  journal = {Energy and Buildings},
+  volume  = {355},
+  pages   = {117043},
+  year    = {2026},
+  doi     = {10.1016/j.enbuild.2026.117043},
+  annote  = {Dicek 23 Des 2026 pada PDF di situs LBNL (lewat alat): judul, penulis, volume, nomor artikel, DOI cocok; diterima 19 Jan 2026, daring 20 Jan 2026. Kalimat yang dikutip (banyak studi kurang mendokumentasikan data, algoritma, prosedur pelatihan, dan metode validasi) ada di pendahuluan dan diringkas di abstrak. Bagian 3.4 menganjurkan evaluasi pada bangunan yang belum terlihat bila mungkin; Bagian 3.5 menganjurkan melaporkan seed.}
+}
+
+%% ---- Metode (rujukan umum; metadata dicek 23 Des 2026, isi tetap harus dibaca manusia) ----
+@article{nadeau2003,
+  author  = {Nadeau, Claude and Bengio, Yoshua},
+  title   = {Inference for the generalization error},
+  journal = {Machine Learning},
+  volume  = {52},
+  number  = {3},
+  pages   = {239--281},
+  year    = {2003},
+  doi     = {10.1023/A:1024068626366},
+  annote  = {Dicek 23 Des 2026 (mlanthology, katalog perpustakaan UP, versi awal NeurIPS 1999): metadata cocok.}
+}
+
+@article{demsar2006,
+  author  = {Dem{\v{s}}ar, Janez},
+  title   = {Statistical comparisons of classifiers over multiple data sets},
+  journal = {Journal of Machine Learning Research},
+  volume  = {7},
+  number  = {1},
+  pages   = {1--30},
+  year    = {2006},
+  annote  = {Dicek 23 Des 2026 di jmlr.org: metadata cocok. Abstrak merekomendasikan Wilcoxon dan Friedman dengan uji lanjutan.}
+}
+
+@article{holm1979,
+  author  = {Holm, Sture},
+  title   = {A simple sequentially rejective multiple test procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979},
+  annote  = {Dicek 23 Des 2026 (PDF JSTOR dan beberapa katalog): metadata cocok. DOI tidak dicantumkan karena hanya terlihat di satu agregator.}
+}
+
+@inproceedings{chen2016,
+  author    = {Chen, Tianqi and Guestrin, Carlos},
+  title     = {{XGBoost}: A scalable tree boosting system},
+  booktitle = {Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  pages     = {785--794},
+  year      = {2016},
+  doi       = {10.1145/2939672.2939785},
+  annote    = {Dicek 23 Des 2026 (arXiv 1603.02754, researchr): KDD 2016, halaman 785-794, DOI cocok.}
+}
+
+@article{breiman2001,
+  author  = {Breiman, Leo},
+  title   = {Random forests},
+  journal = {Machine Learning},
+  volume  = {45},
+  number  = {1},
+  pages   = {5--32},
+  year    = {2001},
+  doi     = {10.1023/A:1010933404324},
+  annote  = {Dicek 23 Des 2026 (PDF dan beberapa katalog): metadata cocok.}
+}
+
+@inproceedings{lou2013,
+  author    = {Lou, Yin and Caruana, Rich and Gehrke, Johannes and Hooker, Giles},
+  title     = {Accurate intelligible models with pairwise interactions},
+  booktitle = {Proceedings of the 19th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  pages     = {623--631},
+  year      = {2013},
+  doi       = {10.1145/2487575.2487579},
+  annote    = {Dicek 23 Des 2026 (dblp, bibtex Cornell, ACM): KDD 2013, halaman 623-631, DOI cocok. Urutan penulis pada halaman Microsoft Research berbeda (Hooker sebelum Gehrke); dipakai urutan dblp dan ACM.}
+}
+
+@misc{nori2019,
+  author       = {Nori, Harsha and Jenkins, Samuel and Koch, Paul and Caruana, Rich},
+  title        = {{InterpretML}: A unified framework for machine learning interpretability},
+  howpublished = {arXiv:1909.09223},
+  year         = {2019},
+  annote       = {Dicek 23 Des 2026 (arXiv): empat penulis, diajukan 19 Sep 2019, cocok.}
+}
+
+@article{pedregosa2011,
+  author  = {Pedregosa, Fabian and Varoquaux, Ga{\"e}l and Gramfort, Alexandre and Michel, Vincent and Thirion, Bertrand and Grisel, Olivier and Blondel, Mathieu and Prettenhofer, Peter and Weiss, Ron and Dubourg, Vincent and Vanderplas, Jake and Passos, Alexandre and Cournapeau, David and Brucher, Matthieu and Perrot, Matthieu and Duchesnay, {\'E}douard},
+  title   = {Scikit-learn: Machine learning in {Python}},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  number  = {85},
+  pages   = {2825--2830},
+  year    = {2011},
+  annote  = {Dicek 23 Des 2026 di jmlr.org (halaman dan berkas bib): 16 penulis, metadata cocok.}
+}

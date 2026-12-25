@@ -1,0 +1,130 @@
+\section{Data dan metode}
+\label{sec:metode}
+
+\subsection{Data}
+\label{sec:data}
+
+Kami memakai dataset Energy Efficiency dari UCI Machine Learning Repository \citep{uci2012}, yang dibuat oleh \citet{tsanas2012} dan di sini disebut ENB2012. Menurut halaman UCI, dataset ini berisi 768 sampel dan delapan fitur dari 12 bentuk bangunan berbeda yang disimulasikan di Ecotect, tanpa nilai hilang. Judul artikel yang dicantumkan halaman itu menyebut bangunan residensial. Kami baru membaca halaman itu; artikel asli \citet{tsanas2012} belum kami baca (Bagian~\ref{sec:keterbatasan}). Delapan fiturnya adalah kekompakan relatif ($X_1$, RC), luas permukaan ($X_2$), luas dinding ($X_3$), luas atap ($X_4$), tinggi total ($X_5$, H), orientasi ($X_6$, empat nilai), luas kaca ($X_7$; 0, 0,10, 0,25, atau 0,40), dan distribusi kaca ($X_8$; 0 sampai 5). Targetnya beban pemanas (Y1) dan beban pendingin (Y2), dimodelkan secara terpisah. Halaman UCI tidak mencantumkan satuan, jadi galat dilaporkan dalam satuan target pada berkas data.
+
+Pada berkas yang kami pakai ada 12 kombinasi $X_1$ sampai $X_5$, dan kami menyebutnya \emph{bentuk}. (Halaman UCI memakai kata ``bentuk'' untuk 12 bentuk dasar dan, di kalimat lain, untuk 768 konfigurasi; di sini hanya 12 kombinasi itu yang kami sebut bentuk.) Tiap bentuk muncul tepat 64 kali, yaitu empat orientasi $\times$ 16 kombinasi luas dan distribusi kaca, dan nilai $X_1$ sampai $X_5$ tidak berubah di dalam satu bentuk. Setiap nilai RC hanya dimiliki satu bentuk, sehingga kami menamai bentuk dengan RC dan tingginya, misalnya ``RC 0,79 (H 7,0)'' (Tabel~\ref{tab:bentuk}). Pemeriksaan data: 0 baris duplikat penuh, 0 baris dengan fitur kembar, dan hanya 586 nilai Y1 serta 636 nilai Y2 yang unik dari 768 baris. Nilai target yang berulang tidak kami cegah; kami hanya mengukurnya.
+
+\begin{table}[t]
+\centering
+\caption{Dua belas bentuk pada ENB2012. $X_1$ sampai $X_5$ tetap di dalam satu bentuk dan tiap bentuk punya 64 baris. H: tinggi total ($X_5$). Dua kolom terakhir adalah rerata beban dari 64 baris tiap bentuk (dihitung dari berkas data).}
+\label{tab:bentuk}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\input{tabel/tab_bentuk}
+\end{table}
+
+\subsection{Tiga skema validasi}
+\label{sec:skema}
+
+Kami membandingkan tiga skema memakai kode, model, dan anggaran tuning yang sama. Yang berbeda hanya cara membagi data (Tabel~\ref{tab:peran}). Setiap skema bersifat \emph{nested}: lipatan luar memberi estimasi akhir, dan tuning hanya memakai data latih lipatan luar itu.
+
+\begin{table}[t]
+\centering
+\caption{Peran data pada tiga skema validasi. Data uji dipakai sekali untuk estimasi akhir.}
+\label{tab:peran}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\toprule
+Skema & Latih & Validasi (memilih hyperparameter) & Uji \\
+\midrule
+Holdout 80:20 acak (seed 42) & 614 baris & KFold(5) acak di dalam 614 baris & 154 baris \\
+Validasi silang acak 10 lipatan $\times$ 3 ulangan (RCV) & $\approx$ 691 baris per lipatan & KFold(5) acak di dalam data latih lipatan & $\approx$ 77 baris per lipatan; 30 lipatan \\
+\textit{Leave-one-shape-out} (LOSO) & 11 bentuk (704 baris) & GroupKFold(5) atas 11 bentuk itu & 1 bentuk (64 baris) per lipatan; 12 lipatan \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Skema holdout dan RCV tidak mencegah baris saudara, yaitu baris dari bentuk yang sama dengan orientasi atau kaca yang berbeda. Kami tidak menghilangkannya dari split acak. Kami mengukurnya dan membandingkannya dengan LOSO. Pada holdout, 100\% baris uji punya saudara di data latih (median 50 saudara per baris uji); pada lipatan pertama RCV 100\% (median 56); pada LOSO 0\% (\texttt{results/sanity\_report.md}). Karena itu holdout dan RCV mengukur kemampuan interpolasi di dalam kisi desain yang sudah dikenal, sedangkan LOSO mengukur prediksi untuk bentuk yang belum pernah dilihat model. Keduanya pertanyaan yang sah; yang kami persoalkan adalah memakai yang pertama untuk menjawab yang kedua.
+
+Metrik utama adalah RMSE \emph{pooled} per target. Semua prediksi luar-sampel satu skema digabung, lalu RMSE dihitung sekali:
+\begin{equation}
+\RMSE_{\text{pooled}}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}\bigl(\hat y_i-y_i\bigr)^2},
+\label{eq:rmse}
+\end{equation}
+dengan $N=154$ pada holdout dan $N=768$ pada LOSO. Pada RCV, nilainya dihitung per ulangan lalu dirata-rata atas tiga ulangan. MAE dan $R^2$ per lipatan juga dicatat. Gap generalisasi model $m$ kami definisikan sebagai rasio
+\begin{equation}
+G_m=\frac{\RMSE^{\text{LOSO}}_{m}}{\RMSE^{\text{RCV}}_{m}}.
+\label{eq:gap}
+\end{equation}
+Bila $G_m\approx 1$, skor split acak cukup mewakili kinerja pada bentuk baru. Rasio dipakai agar model dengan skala galat berbeda bisa dibandingkan; selisih absolutnya ada pada Tabel~\ref{tab:skor}.
+
+Untuk menguraikan galat LOSO, misalkan $e_i=\hat y_i-y_i$ dan $\bar e_g$ rata-rata galat pada bentuk $g$ yang ditahan. MSE bentuk itu terurai menjadi
+\begin{equation}
+\mathrm{MSE}_g=\underbrace{\bar e_g^{\,2}}_{\text{pergeseran tingkat}}+\underbrace{\frac{1}{n_g}\sum_{i\in g}\bigl(e_i-\bar e_g\bigr)^2}_{\text{ragam di dalam bentuk}},\qquad n_g=64.
+\label{eq:dekomposisi}
+\end{equation}
+Karena kedua belas bentuk sama besar, $\RMSE_{\text{LOSO}}^2$ sama dengan rata-rata $\mathrm{MSE}_g$ antar bentuk. \emph{Bagian pergeseran tingkat} adalah $\sum_g\bar e_g^{\,2}\big/\sum_g\mathrm{MSE}_g$, dan \emph{RMSE di dalam bentuk} adalah akar rata-rata suku kedua. Ini penguraian aljabar dari galat, bukan penjelasan sebab.
+
+\subsection{Model dan anggaran tuning}
+\label{sec:model}
+
+Delapan model disusun sebagai tangga dari yang paling sederhana ke yang paling fleksibel (Tabel~\ref{tab:model}): rata-rata data latih (\textit{dummy}), regresi linear, ridge, SVR berkernel RBF, \textit{random forest} \citep{breiman2001}, XGBoost \citep{chen2016}, MLP (model jaringan saraf), dan \textit{Explainable Boosting Machine} (EBM; \citealp{lou2013,nori2019}). EBM dijalankan tanpa suku interaksi, jadi ia model aditif murni. Semua model berjalan di CPU. Implementasi memakai scikit-learn \citep{pedregosa2011}, XGBoost, dan \texttt{interpret}.
+
+\begin{table}[t]
+\centering
+\caption{Tangga model. ``HP dicari'' adalah jumlah hyperparameter yang dicari. ``Waktu'' adalah waktu tuning, median per tugas pada mesin Kaggle empat core, dengan EBM berjalan satu proses per model (Bagian~\ref{sec:biaya}). ``Seed akhir'': jumlah seed model akhir; tuning MLP memakai satu seed.}
+\label{tab:model}
+\small
+\input{tabel/tab_model}
+\end{table}
+
+Semua model yang punya hyperparameter dituning dengan \texttt{Randomized\allowbreak SearchCV} (scikit-learn): 20 percobaan, skor RMSE rata-rata lima lipatan dalam, seed 42. Anggaran 20 $\times$ 5 itu sama untuk semua model. Seed yang tetap membuat daftar 20 kandidat sama pada semua lipatan luar untuk model yang sama (dampaknya dibahas di Bagian~\ref{sec:keterbatasan}). ``Percobaan yang sama'' tidak berarti ``usaha yang sama'': XGBoost mencari tujuh hyperparameter dalam 20 percobaan, ridge hanya satu. Model \textit{dummy} dan regresi linear tidak punya hyperparameter yang dicari. Ruang pencarian lengkap dan nilai yang terpilih ada pada \ref{app:tuning}.
+
+Pengaturan yang tidak dicari ikut protokol. Untuk semua model selain EBM, praproses ada di dalam \textit{pipeline}: \texttt{StandardScaler} untuk $X_1$ sampai $X_5$ dan $X_7$, dan one-hot untuk $X_6$ dan $X_8$. Target SVR dan MLP distandardisasi. Random forest memakai 300 pohon. XGBoost memakai \texttt{tree\_method="hist"} dengan \texttt{n\_jobs=1} per model. MLP memakai \texttt{max\_iter=1000} dan \textit{early stopping} (15\% baris latih sebagai validasi, kesabaran 20 iterasi). EBM memakai fitur mentah ($X_6$ dan $X_8$ sebagai nominal), \texttt{outer\_bags=4}, \texttt{max\_rounds=3000}, dan \texttt{interactions=0}.
+
+\subsection{Peran data dan pencegahan kebocoran}
+\label{sec:kebocoran}
+
+Satu baris data hanya boleh memainkan satu peran: latih, validasi, atau uji. Gambar~\ref{fig:pipeline} merangkum alurnya. Indeks latih dan uji semua lipatan dibuat dan disimpan (\texttt{splits.json}) sebelum model apa pun dilatih. Pada setiap lipatan luar, \texttt{Randomized\allowbreak SearchCV} hanya melihat data latih lipatan itu; model dilatih ulang pada seluruh data latih luar, lalu memprediksi data uji satu kali. Praproses dipelajari ulang dari data latih tiap lipatan. Pada LOSO, lipatan dalam memakai \texttt{GroupKFold} atas 11 bentuk, sehingga baris bentuk yang sama tidak berada di data latih dan validasi sekaligus. Y1 dan Y2 dimodelkan terpisah, dan fitur hanya $X_1$ sampai $X_8$. Karena datanya kecil, evaluasi utama memakai validasi silang bersarang; tidak ada model yang dipakai untuk \textit{deployment}, jadi tidak ada fit ulang pada seluruh data.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{pipeline_potong.png}
+\caption{Alur eksperimen: pembagian data dibekukan lebih dulu, tuning hanya di data latih tiap lipatan luar, dan data uji dipakai sekali.}
+\label{fig:pipeline}
+\end{figure}
+
+Pemeriksaan kebocoran yang kami jalankan: (i)~label diacak lalu model dilatih ulang (linear dan RF; validasi silang acak 10 lipatan dan LOSO; tiga permutasi per kombinasi), dan $R^2$ pooled rata-rata ternyata negatif, antara $-0{,}02$ dan $-0{,}31$, sebagaimana mestinya bila tidak ada kebocoran; (ii)~tidak ada baris duplikat atau fitur kembar; (iii)~overlap bentuk antara latih dan uji diukur (Bagian~\ref{sec:skema}). Satu risiko tidak kami hilangkan: pada LOSO, \textit{early stopping} MLP memakai 15\% baris acak dari data latih, dan baris itu satu bentuk dengan baris latih lainnya. Ia hanya menentukan kapan pelatihan berhenti, tidak menyentuh data uji, tetapi juga tidak mengukur generalisasi ke bentuk baru.
+
+\subsection{Pengujian statistik}
+\label{sec:statistik}
+
+Unit analisis adalah RMSE per lipatan luar: 12 blok pada LOSO (satu bentuk per blok) dan 30 blok pada RCV. \textit{Dummy} dihitung sebagai pembanding tetapi tidak ikut peringkat. Perbandingan antar tujuh model lain memakai uji Friedman, lalu uji berpasangan untuk 21 pasangan per target. Pada LOSO, ujinya Wilcoxon peringkat bertanda dua sisi atas RMSE per bentuk. Pada RCV, lipatan saling tumpang tindih sehingga asumsi independensi tidak terpenuhi; di sana kami memakai uji-$t$ terkoreksi \citet{nadeau2003} pada MSE per lipatan, dan hasilnya kami tandai \emph{indikatif}, karena koreksi itu hanya sebagian. Semua $p$ berpasangan dikoreksi dengan prosedur Holm \citep{holm1979}, per target dan per skema \citep[uraian umum perbandingan banyak model: ][]{demsar2006}. Kesepakatan peringkat antar skema diukur dengan $\tau$ Kendall atas peringkat RMSE pooled tujuh model tanpa \textit{dummy}.
+
+Untuk mengukur seberapa bergantung hasil LOSO pada bentuk tertentu, kami memakai dua analisis tanpa melatih ulang. Jackknife membuang satu bentuk dari 12 lalu menghitung ulang peringkat. Bootstrap klaster mengambil ulang 12 bentuk dengan pengembalian (5.000 ulangan) dan menghitung RMSE pooled setiap model; interval 95\% diambil dari persentil 2,5 dan 97,5, dan ``peluang terbaik'' adalah proporsi ulangan tempat model itu punya RMSE terendah. RMSE holdout diberi interval bootstrap atas 154 baris uji (2.000 ulangan) karena ukuran uji yang kecil.
+
+\subsection{Hipotesis dan aturan keputusan}
+\label{sec:hipotesis}
+
+Kami merumuskan lima hipotesis (Bagian~\ref{sec:pendahuluan}) dengan aturan keputusan tertulis (Tabel~\ref{tab:aturan}). Aturan itu menentukan kalimat apa yang boleh kami tulis pada hasil.
+
+\begin{table}[t]
+\centering
+\caption{Aturan keputusan. ``Pemenang'' berarti RMSE pooled terendah di antara tujuh model tanpa \textit{dummy}.}
+\label{tab:aturan}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.88\textwidth}@{}}
+\toprule
+ & Aturan \\
+\midrule
+H1 & Terpenuhi bila model dengan RMSE RCV terendah punya $G_m\ge 3$ pada kedua target. Bila tidak, tulis ``gap kecil''. \\
+H2 & ``Peringkat berubah'' bila pemenang RCV berbeda dari pemenang LOSO \emph{dan} $\tau$ Kendall (RCV, LOSO) $<0{,}5$ pada kedua target. Bila tidak, tulis ``peringkat relatif stabil''. \\
+H3 & ``A lebih baik daripada B'' pada LOSO hanya bila $p$ Wilcoxon--Holm $<0{,}05$. Bila tidak, tulis ``tidak dapat dibedakan pada 12 bentuk''. \\
+H4 & Sebut galat LOSO terbaik dan kisaran antar bentuk; jangan klaim superioritas bila interval bootstrap antar bentuk saling tumpang tindih. \\
+H5 & ``Didominasi beberapa bentuk'' bila pemimpin berganti pada jackknife atau interval antar bentuk sangat lebar. Mekanisme hanya boleh ditulis sebagai hipotesis. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pelaksanaan dan status pra-spesifikasi}
+\label{sec:pelaksanaan}
+
+Eksperimen dijalankan di Kaggle dalam beberapa run dengan pengaturan yang sama (rincian di Bagian~\ref{sec:reproduksi}): satu run untuk tujuh model pada holdout dan LOSO (Run A), satu run untuk lima model pada RCV (Run B1), dan empat run tambahan (P1 sampai P4) untuk RF dan MLP pada RCV serta EBM pada ketiga skema. Hasilnya digabung menjadi 688 baris hasil (16 holdout, 192 LOSO, 480 RCV; delapan model $\times$ dua target) tanpa galat, lalu dihitung ulang secara terpisah dari berkas prediksi (\texttt{verify\_results.py}).
+
+Urutan keputusan kami tulis apa adanya, karena itu menentukan kekuatan klaim. Model, skema, anggaran tuning, dan metrik RMSE ditulis di kode dan README sebelum Run A \isi{konfirmasi dengan riwayat commit; bila tidak benar, tulis ``protokol difinalkan setelah Run A''}. Metrik utama (RMSE pooled per target) ditetapkan secara tertulis pada 15 Desember 2026. Hipotesis H1 sampai H5 disusun \emph{setelah} Run A dan B1 terlihat, jadi untuk model yang sudah terlihat pada saat itu hipotesis tersebut bersifat eksploratif. Aturan keputusan pada Tabel~\ref{tab:aturan} ditulis pada 15 Desember 2026, setelah Run A dan B1 terlihat dan sebelum hasil RCV untuk RF dan MLP serta seluruh hasil EBM terlihat; bukti waktunya adalah riwayat commit \texttt{docs/01\_research\_gap\_dan\_klaim.md} \isi{tanggal commit dari GitHub. Bila commit dilakukan setelah hasil dibuka, tulis begitu dan jangan sebut aturan itu pra-spesifikasi}. Aturan itu diterapkan tanpa perubahan pada Bagian~\ref{sec:hasil}. Jackknife, bootstrap antar bentuk, penguraian galat, dan semua yang ada di Bagian~\ref{sec:eksploratif} dibuat setelah hasil utama terlihat dan kami tandai sebagai eksploratif.

@@ -1,0 +1,130 @@
+\section{Hasil}
+\label{sec:hasil}
+
+Bagian ini menerapkan aturan pada Tabel~\ref{tab:aturan} apa adanya. Semua angka berasal dari 688 baris hasil gabungan di \texttt{results/hasil\_gabungan/}; tabel dibuat otomatis dari berkas CSV oleh \texttt{skrip/buat\_tabel.py}, tanpa angka yang diketik tangan.
+
+\subsection{H1: skor split acak dan kinerja pada bentuk baru}
+\label{sec:h1}
+
+Tabel~\ref{tab:skor} memuat RMSE pooled setiap model pada tiga skema, dan Gambar~\ref{fig:gap} menggambarkan perpindahan dari RCV ke LOSO. Pada split acak, XGBoost punya galat terendah pada kedua target: RMSE RCV 0,330 untuk Y1 dan 0,693 untuk Y2, dengan $R^2$ pooled 0,999 dan 0,995. Pada LOSO galat XGBoost menjadi 5,875 dan 6,130, yaitu naik 17,82 kali (Y1) dan 8,85 kali (Y2), jauh di atas ambang 3 pada aturan H1. Ketujuh model non-\textit{dummy} mengalami kenaikan, antara 1,45 dan 27,07 kali. Ridge dan regresi linear naik paling kecil (1,50 dan 1,67 pada Y1; 1,45 dan 1,66 pada Y2), sedangkan XGBoost, MLP, dan RF naik paling besar pada kedua target; XGBoost dan MLP juga yang punya galat acak terkecil pada keduanya. Model \textit{dummy} nyaris tidak berubah (1,08), sebagaimana mestinya. Dalam $R^2$, XGBoost turun dari 0,999 ke 0,660 pada Y1 dan dari 0,995 ke 0,584 pada Y2, dan MLP pada Y1 turun dari 0,998 ke $-0{,}495$, lebih buruk daripada menebak rata-rata.
+
+\begin{table}[t]
+\centering
+\caption{RMSE pooled per skema dan rasio gap $G_m$ (LOSO $\div$ RCV). Cetak tebal: terendah pada kolomnya, tanpa \textit{dummy}. Sumber: \texttt{summary.csv}, \texttt{generalization\_gap.csv}.}
+\label{tab:skor}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\input{tabel/tab_skor}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig1_randomcv_vs_loso.png}
+\caption{RMSE pooled tiap model pada split acak (RCV, titik terang) dan pada LOSO (titik gelap), skala logaritmik. Garis putus-putus: RMSE \textit{dummy} pada LOSO. Angka di kanan adalah $G_m$. Dalam gambar ini ``randomcv'' berarti RCV, dan desimal ditulis dengan titik.}
+\label{fig:gap}
+\end{figure}
+
+Satu holdout 80:20 memberi gambaran hampir sama dengan 30 lipatan acak (XGBoost Y1: 0,379 pada holdout dan 0,330 pada RCV). Karena ujinya hanya 154 baris, interval bootstrap 95\% untuk RMSE holdout XGBoost Y1 adalah [0,313; 0,444].
+
+Aturan H1 terpenuhi. Kalimat yang kami anggap sah: pada ENB2012, skor split acak bukan indikator kinerja pada bentuk bangunan baru. Kami tidak menulis bahwa split acak ``salah''. Ia menjawab pertanyaan lain, yaitu seberapa baik model menginterpolasi di antara variasi bentuk yang sudah pernah terlihat.
+
+\subsection{H2: peringkat model berubah}
+\label{sec:h2}
+
+Menurut RMSE pooled, pemenang RCV adalah XGBoost pada kedua target, sedangkan pemenang LOSO adalah SVR pada Y1 dan EBM pada Y2. Menurut rata-rata peringkat Friedman, pemenang LOSO adalah SVR pada kedua target. Pemenang Y2 karena itu bergantung pada metrik, dan kami selalu menyebut metrik yang dipakai. Kendall $\tau$ antara peringkat RCV dan LOSO untuk tujuh model tanpa \textit{dummy} adalah $-0{,}33$ pada Y1 dan Y2 ($p=0{,}381$; Tabel~\ref{tab:tau}), di bawah ambang 0,5. Aturan H2 terpenuhi.
+
+Kami menulis ``peringkat berubah'', bukan ``terbalik'': dengan tujuh model, $\tau=-0{,}33$ tidak berbeda nyata dari nol. Satu holdout mengurutkan model hampir sama dengan RCV ($\tau=0{,}90$) tetapi tidak dengan LOSO ($\tau=-0{,}43$). Jadi pergeseran peringkat baru terlihat bila validasi menahan satu bentuk utuh, bukan bila memakai satu split acak.
+
+\begin{table}[t]
+\centering
+\caption{Kesepakatan peringkat antar skema: $\tau$ Kendall dan nilai $p$ atas RMSE pooled tujuh model tanpa \textit{dummy}. Dengan tujuh model, nilai $p$ hanya kasar.}
+\label{tab:tau}
+\small
+\input{tabel/tab_tau}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig2_peringkat.png}
+\caption{Peringkat model menurut RMSE pooled pada RCV (kiri) dan LOSO (kanan), tujuh model tanpa \textit{dummy}; 1 adalah terbaik. Linear dan ridge hampir identik pada RCV (selisih RMSE $<0{,}001$), jadi urutan keduanya di sisi kiri tidak bermakna.}
+\label{fig:peringkat}
+\end{figure}
+
+\subsection{H3: tidak ada model yang terbukti lebih baik pada LOSO}
+\label{sec:h3}
+
+Pada LOSO, uji Friedman atas tujuh model dengan 12 bentuk sebagai blok tidak menolak kesetaraan: $p=0{,}448$ untuk Y1 dan $p=0{,}195$ untuk Y2. Dari 42 pasangan (21 per target), tidak satu pun signifikan setelah koreksi Holm; $p$ Holm terkecil adalah 0,0513 (MLP lawan SVR pada Y2). Rata-rata peringkat LOSO berada antara 3,25 dan 5,42 (Tabel~\ref{tab:peringkat}). Pada RCV keadaannya lain: Friedman $p<0{,}001$ pada kedua target dan 35 dari 42 pasangan signifikan. Hasil RCV itu kami anggap indikatif, karena lipatannya tumpang tindih dan koreksi Nadeau--Bengio hanya mengoreksi sebagian.
+
+\begin{table}[t]
+\centering
+\caption{Rata-rata peringkat per model (1 = terbaik, menurut RMSE per lipatan) dan $p$ uji Friedman. Pada RCV, ke-30 blok tidak independen, sehingga $p$-nya indikatif.}
+\label{tab:peringkat}
+\small
+\input{tabel/tab_peringkat}
+\end{table}
+
+Klaim yang aman: pada LOSO, perbedaan antar model tidak dapat dibedakan dengan 12 bentuk. Ini bukan klaim bahwa model-model itu sama. Dengan 12 blok, uji Wilcoxon hanya dapat mendeteksi selisih yang konsisten di hampir semua bentuk, dan koreksi Holm atas 21 pasangan memperberat syaratnya; ``tidak signifikan'' di sini berarti bukti tidak cukup. Kami tidak menulis bahwa SVR, ridge, atau EBM lebih baik daripada XGBoost, RF, atau MLP.
+
+Ada satu petunjuk arah yang bersifat eksploratif. Interval bootstrap antar bentuk untuk selisih RMSE pooled terhadap model terbaik tidak mencakup nol untuk MLP ([2,54; 13,84]) dan RF ([0,26; 3,96]) pada Y1, serta untuk XGBoost ([0,16; 4,03]), MLP ([1,77; 5,08]), dan RF ([0,63; 3,62]) pada Y2. Interval ini tidak dikoreksi untuk banyak perbandingan, dan acuannya adalah model yang terpilih karena terbaik pada sampel yang sama, sehingga cenderung menjauhi nol. Kami memakainya sebagai arah, bukan bukti.
+
+\subsection{H4: galat yang wajar pada bentuk baru dan biayanya}
+\label{sec:h4}
+
+Galat LOSO terbaik adalah 4,248 untuk Y1 (SVR) dan 4,256 untuk Y2 (EBM), sekitar 39\% dan 41\% dari galat \textit{dummy} (Tabel~\ref{tab:top3}). Dengan kata lain, model terbaik memangkas galat sekitar 60\% dibandingkan menebak rata-rata, tetapi nilainya masih jauh di atas galat 0,3 sampai 0,7 yang dilaporkan oleh split acak. Interval bootstrap model-model teratas saling tumpang tindih, jadi kami tidak mengklaim satu model terbaik. Di antara bentuk, RMSE SVR pada Y1 berkisar dari 0,75 (RC 0,69) sampai 8,63 (RC 0,79), dan RMSE EBM pada Y2 dari 0,65 (RC 0,66) sampai 9,70 (RC 0,79).
+
+\begin{table}[t]
+\centering
+\caption{Tiga model dengan RMSE pooled LOSO terendah per target (kolom RMSE). CI 95\%: interval bootstrap antar bentuk (5.000 ulangan). Rasio: terhadap RMSE \textit{dummy} pada LOSO. ``RMSE per bentuk'': nilai terkecil dan terbesar di antara 12 bentuk.}
+\label{tab:top3}
+\small
+\input{tabel/tab_top3}
+\end{table}
+
+\label{sec:biaya}
+Biaya komputasi berbeda jauh (Tabel~\ref{tab:model}). Median waktu tuning per tugas pada mesin Kaggle empat core adalah 286,0 detik untuk EBM, 96,7 untuk MLP, 79,8 untuk RF, 14,7 untuk XGBoost, 10,8 untuk SVR, dan 1,9 untuk ridge. EBM kira-kira 27 kali lebih lama daripada SVR untuk dituning, padahal pada LOSO keduanya tidak dapat dibedakan. Angka waktu ini kasar, karena EBM berjalan dengan satu proses per model dan tugas dibagi ke empat proses.
+
+\subsection{H5: dominasi beberapa bentuk dan stabilitas peringkat}
+\label{sec:h5}
+
+\emph{Jackknife.} Bila satu bentuk dibuang dari 12 dan peringkat dihitung ulang, pemimpin berganti pada 6 dari 12 pembuangan pada Y1 (SVR digantikan ridge atau EBM) dan pada 1 dari 12 pada Y2 (EBM digantikan SVR ketika RC 0,76 (H 7,0) dibuang). \emph{Bootstrap antar bentuk.} Peluang menjadi yang terbaik hanya 0,39 untuk SVR pada Y1 dan 0,66 untuk EBM pada Y2. Lebar interval 95\% pada RMSE pooled model terbaik adalah 3,3 (Y1) dan 3,8 (Y2), atau 78\% dan 88\% dari nilai RMSE-nya.
+
+\emph{Konsentrasi galat.} Dua bentuk saja, RC 0,79 dan RC 0,82 (keduanya H 7,0), menyumbang sebagian besar galat kuadrat LOSO pada banyak model (Tabel~\ref{tab:konsentrasi}). Bila galat tersebar merata, dua dari 12 bentuk akan menyumbang 16,7\%. Pada EBM sumbangannya 77\% (Y1) dan 70\% (Y2), dan pada ridge 68\% dan 60\%. Gambar~\ref{fig:bentuk} menunjukkan bahwa semua model non-\textit{dummy} punya RMSE sekurang-kurangnya 5 pada kedua bentuk itu untuk kedua target. Bentuk sulit lainnya bergantung pada model: RC 0,76 (H 7,0) kecil untuk EBM dan ridge pada Y1 (1,49 dan 1,85) tetapi besar untuk XGBoost dan MLP (13,54 dan 35,04), dan RC 0,74 (H 3,5) besar untuk RF (11,13) dan sedang untuk XGBoost (5,97).
+
+\begin{table}[t]
+\centering
+\caption{Bagian galat kuadrat LOSO yang berasal dari dua bentuk saja, RC 0,79 dan RC 0,82 (keduanya H 7,0). Bila galat merata, bagian dua dari 12 bentuk itu 16,7\%.}
+\label{tab:konsentrasi}
+\small
+\input{tabel/tab_konsentrasi}
+\end{table}
+
+Aturan H5 terpenuhi: pemimpin LOSO berganti pada jackknife dan interval antar bentuk lebar. Galat LOSO didominasi beberapa bentuk, dan peringkat model pada LOSO sensitif terhadap pelepasan bentuk tertentu. Mekanismenya tetap hipotesis (Bagian~\ref{sec:eksploratif}).
+
+\begin{figure}[p]
+\centering
+\includegraphics[height=0.82\textheight,keepaspectratio]{fig3_rmse_per_bentuk.png}
+\caption{RMSE LOSO tiap model pada tiap bentuk yang ditahan (64 baris per sel), dengan \textit{dummy} sebagai acuan. Kolom diurutkan dari RMSE pooled LOSO terkecil. Dalam gambar, desimal ditulis dengan titik.}
+\label{fig:bentuk}
+\end{figure}
+
+\subsection{Ringkasan keputusan}
+\label{sec:ringkasan}
+
+\begin{table}[t]
+\centering
+\caption{Aturan keputusan (Tabel~\ref{tab:aturan}) diterapkan pada hasil final.}
+\label{tab:keputusan}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+ & Hasil & Keputusan \\
+\midrule
+H1 & XGBoost (RMSE RCV terendah): $G=17{,}82$ (Y1) dan $8{,}85$ (Y2). & Terpenuhi. \\
+H2 & Pemenang RCV: XGBoost. Pemenang LOSO: SVR (Y1), EBM (Y2) menurut RMSE pooled. $\tau=-0{,}33$ pada kedua target. & Terpenuhi: peringkat berubah. \\
+H3 & Friedman LOSO $p=0{,}448$ dan $0{,}195$; 0 dari 42 pasangan signifikan setelah Holm. & Tidak ada pemenang yang terbukti. \\
+H4 & Galat LOSO terbaik 4,248 (SVR, Y1) dan 4,256 (EBM, Y2), sekitar 39\% dan 41\% galat \textit{dummy}; interval model teratas tumpang tindih. & Terpenuhi sebagai laporan galat, tanpa klaim model terbaik. \\
+H5 & Pemimpin berganti pada 6 dari 12 pembuangan bentuk (Y1) dan 1 dari 12 (Y2); interval antar bentuk lebar. & Terpenuhi: galat didominasi beberapa bentuk. \\
+\bottomrule
+\end{tabular}
+\end{table}

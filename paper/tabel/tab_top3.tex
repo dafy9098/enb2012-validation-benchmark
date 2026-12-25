@@ -1,0 +1,16 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrcrrr@{}}
+\toprule
+Target & Model & RMSE & CI 95\% & Rasio & \multicolumn{2}{c}{RMSE per bentuk} \\
+\cmidrule(lr){6-7}
+ & & & & & min & maks \\
+\midrule
+Y1 & SVR & 4,248 & [2,42; 5,74] & 0,389 & 0,75 & 8,63 \\
+ & Ridge & 4,256 & [2,24; 6,05] & 0,390 & 1,02 & 10,16 \\
+ & EBM & 4,358 & [2,09; 6,26] & 0,399 & 0,92 & 9,49 \\
+\midrule
+Y2 & EBM & 4,256 & [2,19; 5,95] & 0,413 & 0,65 & 9,70 \\
+ & SVR & 4,492 & [2,74; 6,08] & 0,436 & 0,51 & 9,98 \\
+ & Ridge & 4,654 & [2,61; 6,44] & 0,452 & 0,76 & 10,68 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,54 @@
+\section{Ruang pencarian hyperparameter dan nilai terpilih}
+\label{app:tuning}
+\setcounter{table}{0}
+
+Tabel~\ref{tab:tuning} dan~\ref{tab:tuning2} memuat ruang pencarian setiap model yang dituning dan nilai terpilih pada lipatan luar LOSO (24 fit: 12 lipatan $\times$ 2 target) dan RCV (60 fit: 30 lipatan $\times$ 2 target). Nilai terpilih ditulis sebagai median [terkecil--terbesar]. Tabel ini dibuat otomatis dari \texttt{results.csv}.
+
+\begin{table}[!t]
+\centering
+\caption{Ruang pencarian dan nilai terpilih, bagian 1: EBM, MLP, dan RF. Int. seragam: seragam pada bilangan bulat dalam rentang; log-uniform: seragam pada skala log. Untuk hyperparameter kategorikal, nilai terpilih ditulis sebagai jumlah fit dari total.}
+\label{tab:tuning}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\input{tabel/tab_tuning_a}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Ruang pencarian dan nilai terpilih, bagian 2: ridge, SVR, dan XGBoost.}
+\label{tab:tuning2}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\input{tabel/tab_tuning_b}
+\end{table}
+
+\section{Log penggunaan AI}
+\label{app:log}
+\setcounter{table}{0}
+
+Tabel~\ref{tab:log} mencatat penggunaan AI selama pekerjaan ini, sesuai aturan dosen bahwa keluaran AI tidak diterima apa adanya. Kolom verifikasi dan penyuntingan harus diisi anggota tim yang melakukannya.
+
+\begin{table}[!t]
+\centering
+\caption{Log penggunaan AI (Claude, Anthropic).}
+\label{tab:log}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.4\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+Tanggal & Tugas & Verifikasi yang sudah dilakukan; yang harus diisi tim & Disunting oleh \\
+\midrule
+Des 2026 & Mencari \textit{research gap} dan literatur; tabel literatur awal & Sebagian dicek ke halaman sumber pada 15 Des. Klaim Al-Azazi/\textit{Scientific Reports} tidak terverifikasi dan dicabut. \isi{siapa yang membaca PDF} & \isi{} \\
+Des 2026 & Menulis \texttt{benchmark.py}, \texttt{analyze.py}, \texttt{sanity\_checks.py}, \texttt{run.py}, notebook Kaggle, \texttt{make\_tables.py}, \texttt{sensitivity.py} & Diuji pada data sintetis (determinisme, \texttt{resume}, penggabungan); Run A dan B1 pada data asli tanpa galat; B1 dicocokkan ulang dengan \texttt{preds.csv}. \isi{siapa yang membaca kode} & \isi{} \\
+14--15 Des 2026 & Menafsirkan hasil Run A dan B1 & Penjelasan ``pohon tidak bisa mengekstrapolasi'' ternyata hipotesis dan tidak didukung tabel per bentuk; dikoreksi di \texttt{docs/01}. & -- \\
+15 Des 2026 & Draf gap, klaim, protokol, dan gambar pipeline & \isi{angka dicek ke \texttt{results.csv}? sitasi dicek ke PDF? bahasa disunting oleh siapa?} & \isi{} \\
+15 Des 2026 & Pencarian literatur ulang (7 kueri) dan membuka 4 halaman tambahan & \isi{PDF dibaca oleh siapa} & \isi{} \\
+16 Des 2026 & Notebook preset P1--P5 dan sel penggabung dengan pemeriksaan pengaturan & Diuji pada data sintetis; P1--P4 dijalankan tim di Kaggle tanpa galat. Perkiraan waktu EBM salah dan dikoreksi 19 Des. \isi{siapa yang membaca kode} & \isi{} \\
+19 Des 2026 & Menggabung run (688 baris), memeriksa ulang dari \texttt{preds.csv}, tabel dan sensitivitas & Dicocokkan independen oleh \texttt{verify\_results.py}. \isi{siapa yang menjalankan ulang dan mencocokkan angka} & \isi{} \\
+19 Des 2026 & \texttt{docs/04}, \texttt{bias\_decomposition.py}, \texttt{make\_figures.py}, tiga gambar & Angka dihitung dari CSV oleh skrip. \isi{angka dicek ke \texttt{results.csv}? bahasa disunting oleh siapa?} & \isi{} \\
+21 Des 2026 & Dua analisis tambahan: uji saudara (E1) dan pemeriksaan ulang di mesin lain (E2) & Angka dari skrip di \texttt{paper/bukti\_tambahan/}; E1 dijalankan ulang dan menghasilkan berkas yang sama. \isi{siapa yang menjalankan ulang} & \isi{} \\
+23 Des 2026 & Menyusun laporan ini (LaTeX), tabel otomatis dari CSV, dan skrip pemeriksa angka & Tabel dibuat dari CSV; angka di teks dicocokkan oleh \texttt{skrip/cek\_angka.py}. Teks belum disunting tim. \isi{siapa yang menyunting dan memeriksa sitasi di PDF} & \isi{} \\
+23 Des 2026 & Pemeriksaan ulang 21 referensi dan isi Tabel~\ref{tab:pustaka} lewat web & Metadata, DOI, dan isi tiap studi dicocokkan ke halaman atau PDF sumber lewat alat peringkas halaman; hasilnya, termasuk halaman yang kosong atau gagal dibuka, ada di \texttt{paper/pemeriksaan\_referensi.md}. Empat klaim dikoreksi atau dilunakkan. \isi{siapa yang membaca PDF-nya} & \isi{} \\
+\bottomrule
+\end{tabular}
+\end{table}

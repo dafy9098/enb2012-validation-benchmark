@@ -1,0 +1,17 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Y1 (beban pemanas)} & \multicolumn{3}{c}{Y2 (beban pendingin)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & RMSE & Geser (\%) & Dalam & RMSE & Geser (\%) & Dalam \\
+\midrule
+Dummy & 10,919 & 92,2 & 3,053 & 10,306 & 93,3 & 2,660 \\
+\midrule
+Linear & 4,723 & 94,7 & 1,086 & 5,304 & 89,2 & 1,745 \\
+Ridge & 4,256 & 92,4 & 1,171 & 4,654 & 85,8 & 1,754 \\
+SVR & 4,248 & 96,9 & 0,752 & 4,492 & 86,3 & 1,663 \\
+RF & 6,327 & 98,1 & 0,870 & 6,246 & 94,1 & 1,515 \\
+XGBoost & 5,875 & 98,4 & 0,732 & 6,130 & 94,4 & 1,457 \\
+MLP & 12,331 & 99,6 & 0,731 & 7,631 & 95,1 & 1,692 \\
+EBM & 4,358 & 93,8 & 1,085 & 4,256 & 83,2 & 1,743 \\
+\bottomrule
+\end{tabular}

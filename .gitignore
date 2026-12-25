@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.bak*
+ENB2012_data.*
+
+# LaTeX (hasil kompilasi, hanya di akar paper/ supaya berkas bukti di subfolder tidak ikut terabaikan)
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.toc
+paper/*.spl
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+# PDF laporan: selama draf tidak disimpan; versi final ditambahkan dengan: git add -f paper/main.pdf
+paper/main.pdf
+
+# sistem operasi dan editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

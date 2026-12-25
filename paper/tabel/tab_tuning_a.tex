@@ -1,0 +1,19 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{0.10\textwidth}P{0.17\textwidth}P{0.125\textwidth}P{0.115\textwidth}P{0.195\textwidth}P{0.195\textwidth}@{}}
+\toprule
+Model & Hyperparameter & Distribusi & Rentang & Terpilih, LOSO & Terpilih, RCV \\
+\midrule
+EBM & learning\_\allowbreak rate & log-uniform & 0,005--0,1 & 0,00511 [0,00511--0,0351] (n=24) & 0,0271 [0,00575--0,0858] (n=60) \\
+ & max\_\allowbreak leaves & int. seragam & 2--5 & 2 [2--2] (n=24) & 3,5 [2--5] (n=60) \\
+ & min\_\allowbreak samples\_\allowbreak leaf & int. seragam & 2--11 & 2 [2--3] (n=24) & 7 [3--11] (n=60) \\
+\addlinespace[2pt]
+MLP & hidden\_\allowbreak layer\_\allowbreak sizes & kategorikal & \{(32,), (64,), (128,), (64, 32), (32, 32), (128, 64)\} & [32, 32] (14/24); [64, 32] (4/24); [128] (3/24) & [32, 32] (36/60); [128, 64] (21/60); [64] (2/60) \\
+ & alpha & log-uniform & 1e-06--0,1 & 0,000689 [6,03e-06--0,00961] (n=24) & 0,000689 [0,000159--0,00598] (n=60) \\
+ & learning\_\allowbreak rate\_\allowbreak init & log-uniform & 0,001--0,03 & 0,0108 [0,00136--0,0271] (n=24) & 0,0271 [0,00195--0,0271] (n=60) \\
+ & activation & kategorikal & \{relu, tanh\} & tanh (20/24); relu (4/24) & tanh (60/60) \\
+\addlinespace[2pt]
+RF & max\_\allowbreak depth & int. seragam & 4--29 & 25 [7--25] (n=24) & 25,5 [25--26] (n=60) \\
+ & min\_\allowbreak samples\_\allowbreak leaf & int. seragam & 1--7 & 1 [1--5] (n=24) & 1 [1--1] (n=60) \\
+ & max\_\allowbreak features & uniform & 0,3--1 & 0,305 [0,301--0,778] (n=24) & 0,647 [0,305--0,988] (n=60) \\
+\bottomrule
+\end{tabular}

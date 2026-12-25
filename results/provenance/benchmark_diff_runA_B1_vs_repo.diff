@@ -1,0 +1,75 @@
+--- results/provenance/benchmark_runA_B1.py	2026-12-19 23:01:37.513549909 +0700
++++ benchmark.py	2026-12-19 23:01:29.799517617 +0700
+@@ -474,6 +474,10 @@
+ # ----------------------------------------------------------------------------
+ # Main
+ # ----------------------------------------------------------------------------
++# Pengaturan yang harus sama antar run yang digabung/dilanjutkan (anggaran tuning, seed, ukuran CV)
++SETTING_KEYS = ["n_iter", "inner", "k", "repeats", "final_seeds", "seed", "seed_split", "no_tune"]
++
++
+ def parse_args():
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     ap.add_argument("--data", help="Path ENB2012_data.xlsx (atau .csv dengan urutan kolom UCI)")
+@@ -493,6 +497,8 @@
+     ap.add_argument("--no-tune", action="store_true", help="Lewati tuning (hanya untuk debugging)")
+     ap.add_argument("--quick", action="store_true", help="Pengaturan kecil untuk uji cepat")
+     ap.add_argument("--resume", action="store_true", help="Lanjutkan dari results.csv yang ada")
++    ap.add_argument("--max-minutes", type=float, default=0.0,
++                    help="Berhenti rapi (tanpa error) setelah N menit; tugas tersisa dilanjutkan dengan --resume. 0 = tanpa batas")
+     args = ap.parse_args()
+     if args.quick:
+         args.n_iter, args.inner, args.k, args.repeats, args.final_seeds = 3, 2, 3, 1, 2
+@@ -539,6 +545,16 @@
+ 
+     res_path, pred_path = out / "results.csv", out / "preds.csv"
+     if args.resume and res_path.exists():
++        meta_old = out / "meta.json"
++        if meta_old.exists():
++            try:
++                old = json.loads(meta_old.read_text()).get("args", {})
++            except Exception:  # noqa: BLE001
++                old = {}
++            diff = {k: (old[k], getattr(args, k)) for k in SETTING_KEYS if k in old and old[k] != getattr(args, k)}
++            if diff:
++                sys.exit(f"--resume ditolak: pengaturan berbeda dari run sebelumnya (lama, baru): {diff}. "
++                         "Menggabungkan anggaran tuning/seed yang berbeda membuat perbandingan tidak adil.")
+         done = pd.read_csv(res_path)
+         done = done[done["error"].isna() | (done["error"] == "")]
+         keys = set(zip(done.scheme, done.rep, done.fold, done.target, done.model))
+@@ -563,8 +579,17 @@
+     print(f"Model: {models}\nSkema: {schemes}\nTugas: {len(tasks)}  (n_jobs={args.n_jobs})")
+ 
+     t_start, n_done, n_err = time.perf_counter(), 0, 0
+-    gen = Parallel(n_jobs=args.n_jobs, return_as="generator_unordered")(
+-        delayed(run_task)(t, X, Y, groups, args) for t in tasks)
++    deadline = t_start + args.max_minutes * 60 if args.max_minutes else None
++    state = {"stopped": False}
++
++    def task_iter():
++        for t in tasks:
++            if deadline is not None and time.perf_counter() > deadline:
++                state["stopped"] = True
++                return
++            yield delayed(run_task)(t, X, Y, groups, args)
++
++    gen = Parallel(n_jobs=args.n_jobs, return_as="generator_unordered")(task_iter())
+     for rec, preds in gen:
+         pd.DataFrame([rec]).to_csv(res_path, mode="a", header=not res_path.exists(), index=False)
+         if preds is not None:
+@@ -578,6 +603,15 @@
+             el = time.perf_counter() - t_start
+             eta = el / n_done * (len(tasks) - n_done)
+             print(f"  {n_done}/{len(tasks)} selesai | {el/60:.1f} mnt berjalan | sisa ~{eta/60:.1f} mnt | error: {n_err}")
++    remaining = len(tasks) - n_done
++    complete = remaining == 0 and n_err == 0
++    (out / "status.json").write_text(json.dumps(dict(complete=complete, remaining=remaining, errors=n_err,
++                                                     stopped_by_time=state["stopped"]), indent=2))
++    if state["stopped"]:
++        print(f"BERHENTI karena batas waktu --max-minutes. Selesai {n_done}, sisa {remaining} tugas. "
++              "Jalankan lagi dengan --resume (atau commit berikutnya dengan RESUME) untuk melanjutkan.")
++    elif n_err:
++        print(f"[PERINGATAN] {n_err} tugas error; jalankan ulang dengan --resume untuk mencoba lagi tugas itu.")
+     print(f"Selesai. Hasil di {out}/ (results.csv, preds.csv, groups.csv, meta.json)")
+ 
+ 

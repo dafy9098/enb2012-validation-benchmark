@@ -1,0 +1,24 @@
+\section{Keterbatasan}
+\label{sec:keterbatasan}
+
+\begin{enumerate}
+\item \textbf{Hanya 12 bentuk.} Ukuran sampel efektif untuk ``bentuk baru'' adalah 12, bukan 768. ENB2012 adalah data simulasi dari satu alat (Ecotect) dengan desain diskret, 12 bentuk $\times$ 64 variasi. Hasil kami tidak otomatis berlaku untuk bangunan nyata, iklim lain, atau dataset simulasi lain.
+\item \textbf{Anggaran tuning kecil dan sama.} Semua model diberi 20 percobaan acak $\times$ 5 lipatan dalam. Beberapa hyperparameter jatuh di tepi rentang pencarian (Tabel~\ref{tab:tepi}) dan rentangnya belum kami lebarkan. Dampaknya pada peringkat tidak diketahui. Bila rentang dilebarkan, itu perubahan protokol dan kedua versi harus dilaporkan. Karena seed pencarian tetap, daftar 20 kandidat sama pada semua lipatan; SVR, misalnya, memilih kombinasi yang sama ($C=625$, $\gamma=0{,}266$, $\varepsilon=0{,}0854$) pada 60 dari 60 fit RCV, sehingga ``tuning'' di sana memilih di antara 20 titik, bukan menghaluskan.
+\item \textbf{Daya uji rendah.} Pada LOSO hanya ada 12 blok, jadi Wilcoxon hanya mendeteksi selisih yang konsisten pada hampir semua bentuk. ``Tidak signifikan'' berarti bukti tidak cukup, bukan model itu setara. Pada RCV, lipatan saling tumpang tindih sehingga $p$ Nadeau--Bengio bersifat indikatif.
+\item \textbf{Satu seed untuk pembagian data dan pencarian} (seed 42). Variasi antar seed pembagian tidak kami ukur; yang diukur hanya variasi antar seed model MLP.
+\item \textbf{Pilihan model.} EBM dijalankan tanpa interaksi; varian dengan interaksi tidak dijalankan. \textit{Early stopping} MLP memakai baris acak dari data latih sebagai validasi, sehingga pada LOSO ia tidak mengukur generalisasi ke bentuk baru. Keluarga model lain (mis. proses Gauss atau jaringan Kolmogorov--Arnold) tidak diuji. Kami juga tidak menguji penjelasan model (XAI); itu pekerjaan lanjutan.
+\item \textbf{Pemenang bergantung pada metrik.} Pemenang LOSO pada Y2 adalah EBM menurut RMSE pooled dan SVR menurut rata-rata peringkat Friedman. Pada RCV, linear dan ridge hampir identik (selisih RMSE $<0{,}001$), jadi urutan keduanya di sana tidak bermakna.
+\item \textbf{Mekanisme masih hipotesis.} Penguraian pergeseran tingkat adalah aljabar, bukan sebab. Uji saudara (Bagian~\ref{sec:saudara}) hanya mencakup empat model, dua ulangan, dan 16 baris uji per bentuk.
+\item \textbf{Pra-spesifikasi sebagian.} H1 sampai H5 disusun setelah Run A dan B1 terlihat, dan aturan keputusan baru ditulis setelah itu (Bagian~\ref{sec:pelaksanaan}). Untuk model yang sudah terlihat, hipotesis itu eksploratif.
+\item \textbf{Pemeriksaan reproduksi sebagian.} Pemeriksaan ulang di mesin lain (Bagian~\ref{sec:reproduksi}) hanya mencakup lima model, hanya holdout dan LOSO, dan memakai salinan data dari GitHub yang satu selnya disamakan dengan berkas utama. RCV, RF, MLP, dan EBM belum dijalankan ulang di mesin lain.
+\item \textbf{Kajian pustaka terbatas.} Pencarian hanya lewat web umum, semua studi dibaca lewat ringkasan alat dan bukan oleh manusia, dan untuk \citet{dal2026} hanya abstraknya yang tersedia. Artikel asli \citet{tsanas2012} belum dibaca. Klaim kebaruan karena itu dibatasi pada apa yang kami temukan (Bagian~\ref{sec:pustaka}).
+\item \textbf{Satu dataset.} Kami belum menguji apakah pola yang sama muncul pada dataset simulasi lain yang berkelompok.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Hyperparameter yang nilai terpilihnya jatuh di 5\% terluar rentang pencarian (dari 86 fit per model: dua target dan ketiga skema). Nilai terpilih lengkap ada pada \ref{app:tuning}.}
+\label{tab:tepi}
+\small
+\input{tabel/tab_tepi}
+\end{table}

@@ -1,0 +1,5 @@
+scheme,target,n_blocks,n_models,chi2,p_value,best_by_rank,mean_ranks,catatan
+randomcv,Y1,30,7,171.4142857142857,2.254230469831639e-34,xgb,xgb=1.07; mlp=2.07; rf=2.87; svr=4.37; ebm=4.63; linear=6.47; ridge=6.53,indikatif (blok tidak independen)
+randomcv,Y2,30,7,171.78571428571422,1.8801901938980585e-34,xgb,xgb=1.30; mlp=1.70; svr=3.23; rf=3.77; ebm=5.00; linear=6.50; ridge=6.50,indikatif (blok tidak independen)
+loso,Y1,12,7,5.785714285714278,0.4476176900443455,svr,svr=3.25; ridge=3.67; linear=3.92; xgb=3.92; ebm=4.00; rf=4.00; mlp=5.25,
+loso,Y2,12,7,8.64285714285711,0.19468203050708308,svr,svr=3.25; ebm=3.33; ridge=3.50; xgb=4.08; linear=4.17; rf=4.25; mlp=5.42,

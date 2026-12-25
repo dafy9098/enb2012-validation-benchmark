@@ -1,0 +1,4 @@
+run,python,platform,processor,cpu_count,sklearn,numpy,pandas,xgboost,interpret,torch,tabpfn,n_jobs,seed,seed_split,n_iter,inner,k,repeats,final_seeds,models,schemes,n_baris,data_rows,n_shape_groups,splits_sha256
+hasil_a,3.13.16,Linux-6.18.55+-x86_64-with-glibc2.39,x86_64,4,1.6.1,2.1.3,2.3.3,3.4.1,0.7.8,2.11.0+cu130,,4,42,42,20,5,10,3,5,"dummy,linear,mlp,rf,ridge,svr,xgb","holdout,loso",182,768,12,36484649cf351674
+hasil_b1,3.13.16,Linux-6.18.55+-x86_64-with-glibc2.39,x86_64,4,1.6.1,2.1.3,2.3.3,3.4.1,0.7.8,2.11.0+cu130,,4,42,42,20,5,10,3,5,"dummy,linear,ridge,svr,xgb",randomcv,300,768,12,2f55c93c60e85ce2
+hasil_p1p4,3.13.16,Linux-6.18.55+-x86_64-with-glibc2.39,x86_64,4,1.6.1,2.1.3,2.3.3,3.4.1,0.7.8,2.11.0+cu130,,4,42,42,20,5,10,3,5,"dummy,ebm,mlp,rf","holdout,loso,randomcv",292,768,12,71efcfa1a1747ca0

@@ -1,0 +1,19 @@
+# Versi yang MENGHASILKAN angka di results/ (Kaggle, Python 3.13.16, Linux, 4 core; dari meta.json tiap run):
+#   scikit-learn 1.6.1, numpy 2.1.3, pandas 2.3.3, xgboost 3.4.1, interpret 0.7.8
+# Versi scipy dan matplotlib di Kaggle tidak dicatat di meta.json; keduanya hanya dipakai analisis dan gambar,
+# bukan model, jadi dibiarkan tanpa pin. Paket ini juga diuji di mesin pengembang dengan versi yang lebih baru
+# (numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, scikit-learn 1.9.1) pada data sintetis; itu bukan lingkungan hasil.
+# Mengulang eksperimen di versi lain bisa memberi selisih numerik kecil (belum diuji).
+numpy==2.1.3
+pandas==2.3.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+interpret==0.7.8
+scipy>=1.13
+joblib>=1.4
+openpyxl>=3.1
+matplotlib>=3.8   # hanya untuk make_figures.py
+
+# Opsional, hanya untuk model nam dan tabpfn. Kode keduanya belum pernah dijalankan oleh penulisnya.
+# torch
+# tabpfn

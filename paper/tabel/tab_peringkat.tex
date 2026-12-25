@@ -1,0 +1,17 @@
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{LOSO (12 blok)} & \multicolumn{2}{c}{RCV (30 blok)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Y1 & Y2 & Y1 & Y2 \\
+\midrule
+Linear & 3,92 & 4,17 & 6,47 & 6,50 \\
+Ridge & 3,67 & 3,50 & 6,53 & 6,50 \\
+SVR & 3,25 & 3,25 & 4,37 & 3,23 \\
+RF & 4,00 & 4,25 & 2,87 & 3,77 \\
+XGBoost & 3,92 & 4,08 & 1,07 & 1,30 \\
+MLP & 5,25 & 5,42 & 2,07 & 1,70 \\
+EBM & 4,00 & 3,33 & 4,63 & 5,00 \\
+\midrule
+$p$ Friedman & 0,448 & 0,195 & $<$0,001 & $<$0,001 \\
+\bottomrule
+\end{tabular}

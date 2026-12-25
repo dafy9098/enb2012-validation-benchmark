@@ -1,0 +1,20 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{0.10\textwidth}P{0.17\textwidth}P{0.125\textwidth}P{0.115\textwidth}P{0.195\textwidth}P{0.195\textwidth}@{}}
+\toprule
+Model & Hyperparameter & Distribusi & Rentang & Terpilih, LOSO & Terpilih, RCV \\
+\midrule
+Ridge & alpha & log-uniform & 0,0001--100 & 66 [15,7--66] (n=24) & 0,391 [0,000133--0,404] (n=60) \\
+\addlinespace[2pt]
+SVR & C & log-uniform & 0,1--1e+03 & 0,485 [0,137--24,6] (n=24) & 625 [625--625] (n=60) \\
+ & gamma & log-uniform & 0,001--1 & 0,00772 [0,00138--0,0636] (n=24) & 0,266 [0,266--0,266] (n=60) \\
+ & epsilon & log-uniform & 0,001--0,1 & 0,0153 [0,00123--0,0698] (n=24) & 0,0854 [0,0854--0,0854] (n=60) \\
+\addlinespace[2pt]
+XGBoost & n\_\allowbreak estimators & int. seragam & 100--599 & 388 [195--443] (n=24) & 233 [233--289] (n=60) \\
+ & learning\_\allowbreak rate & log-uniform & 0,02--0,3 & 0,0343 [0,0313--0,0345] (n=24) & 0,248 [0,209--0,248] (n=60) \\
+ & max\_\allowbreak depth & int. seragam & 2--7 & 4 [2--4] (n=24) & 6 [5--7] (n=60) \\
+ & subsample & uniform & 0,6--1 & 0,971 [0,656--0,971] (n=24) & 0,687 [0,687--0,889] (n=60) \\
+ & colsample\_\allowbreak bytree & uniform & 0,6--1 & 0,606 [0,606--0,776] (n=24) & 0,664 [0,623--0,758] (n=60) \\
+ & reg\_\allowbreak lambda & log-uniform & 0,01--10 & 0,657 [0,153--1,22] (n=24) & 0,234 [0,0148--0,234] (n=60) \\
+ & min\_\allowbreak child\_\allowbreak weight & int. seragam & 1--5 & 3 [1--4] (n=24) & 1 [1--4] (n=60) \\
+\bottomrule
+\end{tabular}

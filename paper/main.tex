@@ -1,0 +1,86 @@
+%% Laporan proyek akhir Supervised Machine Learning, KELOMPOK 1 (ENB2012)
+%% Template: Elsevier `elsarticle' (paket template-latex-2), opsi satu kolom.
+%% Kompilasi: pdflatex main && bibtex main && pdflatex main && pdflatex main
+%% (atau unggah seluruh folder ini ke Overleaf dan pilih main.tex)
+%%
+%% Penanda draf (lihat README_LAPORAN.md):
+%%   \isi{...}  = harus diisi/dikonfirmasi tim (merah). Hapus penandanya setelah diisi.
+%%   \vp{...}   = klaim yang bergantung pada pustaka yang BELUM dibaca manusia (oranye).
+%%                Setelah PDF-nya dibaca dan klaimnya cocok, ganti \vp{x} menjadi x.
+%%                Untuk mematikan warna sekaligus: ganti definisi \vp di bawah menjadi #1.
+
+\documentclass[preprint,11pt,authoryear]{elsarticle}
+%% Opsi lain yang didukung templat: 12pt; review (spasi ganda); final,1p/3p/5p,twocolumn (tata letak jurnal).
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[main=indonesian,provide=*]{babel}
+\usepackage{amssymb,amsmath}
+\usepackage{booktabs,array,multirow,longtable}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black,citecolor=orange!80!black]{hyperref}
+% elsarticle.cls menimpa warna tautan menjadi biru saat \begin{document}; atur ulang setelahnya.
+\AtBeginDocument{\hypersetup{linkcolor=black,filecolor=black,urlcolor=black,citecolor=orange!80!black}}
+\graphicspath{{figures/}}
+\setlist{nosep,leftmargin=1.4em}
+
+\newcommand{\isi}[1]{\textcolor{red}{\textbf{[ISI: #1]}}}
+\newcommand{\vp}[1]{\textcolor{orange!80!black}{#1}}
+\newcommand{\RMSE}{\mathrm{RMSE}}
+
+\abstracttitle{Abstrak}
+\keywordtitle{Kata kunci}
+\myfooter[L]{Laporan proyek akhir Supervised Machine Learning, KELOMPOK 1, Desember 2026 (draf)}
+
+\journal{Supervised Machine Learning, Institut Teknologi Sepuluh Nopember}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Skor Validasi Acak Tidak Mencerminkan Kinerja pada Bentuk Bangunan Baru: Benchmark Delapan Model Regresi pada Data Energy Efficiency (ENB2012)}
+
+%% ISI: nama unit (departemen/fakultas), NRP, dan urutan penulis.
+\author[its]{Constantine Calvin Gosal Jo}
+\author[its]{Mochammad Dafy Irwansyah}
+\author[its]{Difta Raditya Pratama}
+\author[its]{Yafi Muhammad Faldin}
+\affiliation[its]{organization={Sains Data, Institut Teknologi Sepuluh Nopember},
+            city={Surabaya},
+            country={Indonesia}}
+
+\begin{abstract}
+Studi prediksi beban pemanas (Y1) dan beban pendingin (Y2) pada data UCI Energy Efficiency (ENB2012) yang kami baca menilai model dengan pembagian data acak atau tidak menyebut jenis pembagiannya, dan tidak satu pun melaporkan validasi per bentuk. Padahal 768 baris data itu hanyalah 12 bentuk bangunan dengan 64 variasi orientasi dan kaca per bentuk, sehingga hampir setiap baris uji punya ``saudara'' di data latih. Kami mengukur seberapa jauh skor split acak menyesatkan untuk bentuk bangunan yang belum pernah dilihat model. Delapan model (dummy, linear, ridge, SVR, random forest, XGBoost, MLP, dan EBM) dibandingkan dalam satu pipeline nested dengan anggaran tuning yang sama (20 percobaan $\times$ 5 lipatan dalam) pada tiga skema validasi: holdout 80:20, validasi silang acak 10 $\times$ 3, dan \textit{leave-one-shape-out} (LOSO, 12 bentuk). Hipotesis dan aturan keputusan disusun setelah hasil awal terlihat, sebelum hasil validasi silang RF dan MLP serta seluruh hasil EBM terlihat; analisis lain bersifat eksploratif. XGBoost, model dengan skor acak terbaik, mengalami kenaikan RMSE 17,8 kali (Y1) dan 8,85 kali (Y2) pada LOSO. Peringkat model berubah (Kendall $\tau=-0{,}33$ pada kedua target), dan pada LOSO tidak satu pun dari 42 pasangan model berbeda nyata setelah koreksi Holm. Galat terbaik pada bentuk baru sekitar 4,25, atau sekitar 40\% galat prediksi rata-rata, dan 83\% sampai 99,6\% galat kuadrat model non-dummy berupa pergeseran tingkat beban satu bentuk penuh. Uji tambahan yang bersifat eksploratif menunjukkan dua baris saudara saja menurunkan RMSE XGBoost sekitar 63\% pada Y1. Pada ENB2012, skor split acak bukan indikator kinerja pada bentuk bangunan baru. Temuan ini terbatas pada 12 bentuk hasil simulasi.
+\end{abstract}
+
+\begin{keyword}
+ENB2012 \sep validasi \textit{leave-one-shape-out} \sep data berkelompok \sep beban pemanas dan pendingin \sep \textit{nested cross-validation} \sep perbandingan model
+\end{keyword}
+
+\end{frontmatter}
+
+\input{bagian/1_pendahuluan}
+\input{bagian/2_pustaka}
+\input{bagian/3_metode}
+\input{bagian/4_hasil}
+\input{bagian/5_pembahasan}
+\input{bagian/6_keterbatasan}
+\input{bagian/7_reproduksi}
+\input{bagian/8_kesimpulan}
+
+\section*{Pernyataan penggunaan AI}
+Selama penyusunan karya ini penulis menggunakan Claude (Anthropic) untuk menulis dan menguji kode benchmark, menyusun draf dokumen dan laporan, serta membantu menafsirkan hasil. Angka pada tabel dibuat otomatis oleh kode dari berkas hasil, dan angka hasil yang disebut di teks dicocokkan lewat skrip pemeriksa (\texttt{skrip/cek\_angka.py}; daftar cakupannya ada di \texttt{cek\_angka\_hasil.txt}). \isi{Konfirmasi dengan kalimat sendiri: penulis telah meninjau dan menyunting seluruh isi, memeriksa setiap sitasi langsung di PDF-nya, dan bertanggung jawab penuh atas isi laporan. Sebutkan siapa yang memeriksa bagian mana.} Log penggunaan AI ada pada \ref{app:log}.
+
+\section*{Ucapan terima kasih}
+\isi{Isi atau hapus bagian ini (misalnya dosen pengampu, rekan yang membantu menjalankan notebook Kaggle).}
+
+\appendix
+\input{bagian/lampiran}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\end{document}

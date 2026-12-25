@@ -1,0 +1,7 @@
+target,scheme_a,scheme_b,n_models,kendall_tau,p_value,best_a,best_b
+Y1,holdout,randomcv,8,0.9285714285714285,0.0003968253968253968,xgb,xgb
+Y2,holdout,randomcv,8,0.9285714285714285,0.0003968253968253968,mlp,xgb
+Y1,holdout,loso,8,-0.14285714285714285,0.7195436507936508,xgb,svr
+Y2,holdout,loso,8,-0.07142857142857142,0.9048611111111111,mlp,ebm
+Y1,randomcv,loso,8,-0.07142857142857142,0.9048611111111111,xgb,svr
+Y2,randomcv,loso,8,0.0,1.0,xgb,ebm

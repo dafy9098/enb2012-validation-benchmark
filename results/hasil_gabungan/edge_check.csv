@@ -1,0 +1,20 @@
+model,parameter,rentang,n,pct_di_tepi_bawah,pct_di_tepi_atas,perlu_perlebar_rentang
+ebm,learning_rate,0.005..0.1 (log),86,34.883720930232556,0.0,ya
+ebm,max_leaves,2..5,86,41.86046511627907,18.6046511627907,ya
+ebm,min_samples_leaf,2..11,86,25.581395348837212,6.976744186046512,tidak
+mlp,base__regressor__alpha,1e-06..0.1 (log),86,0.0,0.0,tidak
+mlp,base__regressor__learning_rate_init,0.001..0.03 (log),86,0.0,53.48837209302325,ya
+rf,max_depth,4..29,86,0.0,0.0,tidak
+rf,min_samples_leaf,1..7,86,87.20930232558139,0.0,ya
+rf,max_features,0.3..1,86,53.48837209302325,36.04651162790697,ya
+ridge,alpha,0.0001..100 (log),86,3.488372093023256,23.25581395348837,tidak
+svr,regressor__C,0.1..1e+03 (log),86,3.488372093023256,0.0,tidak
+svr,regressor__gamma,0.001..1 (log),86,8.13953488372093,0.0,tidak
+svr,regressor__epsilon,0.001..0.1 (log),86,3.488372093023256,72.09302325581395,ya
+xgb,n_estimators,100..599,86,0.0,0.0,tidak
+xgb,learning_rate,0.02..0.3 (log),86,0.0,0.0,tidak
+xgb,max_depth,2..7,86,10.465116279069768,22.093023255813954,tidak
+xgb,subsample,0.6..1,86,0.0,0.0,tidak
+xgb,colsample_bytree,0.6..1,86,17.441860465116278,0.0,tidak
+xgb,reg_lambda,0.01..10 (log),86,0.0,0.0,tidak
+xgb,min_child_weight,1..5,86,46.51162790697674,0.0,ya

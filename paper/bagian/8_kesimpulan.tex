@@ -1,0 +1,14 @@
+\section{Kesimpulan}
+\label{sec:kesimpulan}
+
+Kami membandingkan delapan model regresi pada ENB2012 dengan anggaran tuning yang sama di bawah tiga skema validasi, termasuk validasi yang menahan satu bentuk bangunan utuh (LOSO). Tiga temuan utama:
+
+\begin{enumerate}
+\item \textbf{Skor split acak melebih-lebihkan kinerja pada bentuk baru.} Galat XGBoost, model terbaik pada split acak, naik 17,8 kali (Y1) dan 8,85 kali (Y2) pada LOSO, dan ketujuh model non-\textit{dummy} naik 1,45 sampai 27,07 kali.
+\item \textbf{Peringkat model berubah, dan pada 12 bentuk tidak ada model yang terbukti lebih baik.} Kendall $\tau=-0{,}33$ antara RCV dan LOSO; tidak satu pun dari 42 pasangan berbeda nyata pada LOSO setelah koreksi Holm. Pemenang bergantung pada metrik dan pada bentuk mana yang ikut dihitung.
+\item \textbf{Galat pada bentuk baru besar dan hampir seluruhnya berupa pergeseran tingkat.} Galat terbaik sekitar 4,25, atau sekitar 40\% galat prediksi rata-rata. Sebesar 83\% sampai 99,6\% galat kuadrat model non-\textit{dummy} adalah pergeseran tingkat beban satu bentuk penuh. Uji eksploratif menunjukkan dua baris saudara saja menurunkan RMSE XGBoost sekitar 63\% pada Y1.
+\end{enumerate}
+
+Dengan kata lain, pada ENB2012 skor split acak menjawab pertanyaan interpolasi di dalam kisi desain, bukan pertanyaan generalisasi ke bentuk baru. Peneliti yang memakai dataset ini, atau dataset simulasi lain yang punya struktur kelompok serupa, sebaiknya melaporkan validasi per kelompok di samping split acak dan menyebut anggaran tuning tiap model.
+
+Temuan ini terbatas pada 12 bentuk hasil simulasi, satu seed, dan anggaran tuning kecil dengan beberapa hyperparameter di tepi rentang. Pekerjaan lanjutan yang paling bernilai menurut kami: melebarkan rentang pencarian dan melaporkan kedua versi, mengulang dengan beberapa seed pembagian, menguji pola yang sama pada dataset berkelompok lain, memperluas uji saudara ke semua model, menambahkan EBM dengan interaksi serta analisis penjelasan model (XAI), dan memeriksa apakah temuan bertahan pada data bangunan nyata.

@@ -1,0 +1,65 @@
+\section{Penelitian terdahulu dan celah}
+\label{sec:pustaka}
+
+\subsection{Perbandingan studi pada ENB2012}
+
+Tabel~\ref{tab:pustaka} merangkum 10 studi eksperimen pada ENB2012 yang kami buka pada 15 Desember 2026, dengan kolom yang sama untuk setiap studi. Metadata dan isi tiap baris kami periksa ulang lewat web pada 23 Desember 2026; rinciannya ada di \texttt{paper/pemeriksaan\_referensi.md}. \vp{Empat studi menyatakan pembagian acak (Bui dkk., Keleş dkk., Wang dkk., Yosephine dkk.); enam lainnya tidak menyebut apakah pembagiannya acak atau berkelompok, walau dua di antaranya (Al-Azazi; Atıcı dan Tuna) memakai seed tetap, yang menyiratkan pembagian acak. Tidak satu pun menyatakan validasi per bentuk. Tuning bervariasi: tanpa pencarian, dengan parameter bawaan atau tetap (Keleş dkk.; Al-Azazi; Yosephine dkk.), coba-coba (Bui dkk.), ``dituning'' tanpa metode (Sajjad dkk.), \textit{grid} atau \textit{random search} tanpa jumlah percobaan (Chaganti dkk.; Atıcı dan Tuna; Dal), HyperOpt tanpa jumlah percobaan (Ansar dan Ashraf), dan tidak dinyatakan (Wang dkk.). Hanya dua studi yang memakai uji statistik antar model: Wang dkk. (uji-$t$ berpasangan dengan Bonferroni pada 10 split acak) dan Yosephine dkk. (Friedman, lalu Wilcoxon dengan koreksi Holm pada RMSE tingkat lipatan). Yosephine dkk. juga menyebut, dalam keterbatasannya, bahwa validasi silang acak dapat menaruh konfigurasi yang berdekatan di data latih dan validasi, dan mengusulkan validasi berkelompok sebagai pekerjaan lanjutan.}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}P{0.12\textwidth}P{0.17\textwidth}P{0.21\textwidth}P{0.16\textwidth}P{0.17\textwidth}P{0.09\textwidth}@{}}
+\caption{Perbandingan studi eksperimen pada ENB2012 yang kami buka (15 Desember 2026) dan kami periksa ulang (23 Desember 2026). Isi diambil dari ringkasan alat atas halaman web atau PDF, bukan dari bacaan manusia, dan untuk Dal hanya abstrak yang terbaca; ``tidak dinyatakan'' berarti tidak ditemukan pada bagian yang terbaca. \vp{Setiap baris harus dicek ke PDF masing-masing sebelum laporan dikumpulkan.}}
+\label{tab:pustaka}\\
+\toprule
+Studi & Model & Validasi & Tuning & Uji statistik, seed & Per bentuk \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l@{}}{\textit{Tabel~\thetable\ (lanjutan)}}\\
+\toprule
+Studi & Model & Validasi & Tuning & Uji statistik, seed & Per bentuk \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\citet{bui2019} & ANN, GA-ANN, ICA-ANN & Acak 614/154 & Coba-coba & Run ulang dan uji tidak disebut & Tidak \\
+\citet{sajjad2020} & SVR, RF, XGBoost, GBR, MLP, GRU & Holdout 80/20 (10\% data latih untuk validasi); 10-fold juga disebut, uraian tidak konsisten; acak atau berkelompok tidak dinyatakan & ``Dituning''; metode dan anggaran tidak dinyatakan & Tidak dinyatakan & Tidak dinyatakan \\
+\citet{chaganti2022} & Ensemble 3RF; pembanding KNN, LR, RF, GAM, MLP, model \textit{deep learning} & 80/20 dan 10-fold; berkelompok tidak dinyatakan & \textit{Grid search}; anggaran tidak dinyatakan & Uji tidak dinyatakan & Tidak dinyatakan \\
+\citet{keles2025} & LightGBM, CatBoost, XGBoost, DT, RF, ET, LR, SVR (dengan seleksi fitur metaheuristik) & Acak 80/20, seed tetap & Tidak dituning (parameter bawaan) & Tampaknya satu run; tanpa uji & Tidak \\
+\citet{ansar2025} & KAN dan MLP & 80/20; acak atau tidak, tidak dinyatakan & HyperOpt (TPE); jumlah percobaan tidak dinyatakan & Tidak dinyatakan & Tidak dinyatakan \\
+\citet{wang2026cfnn} & CFNN dan pembanding & 10 split acak 65:5:30 & Tidak dinyatakan & 10 split; uji-$t$ berpasangan dengan Bonferroni & Tidak \\
+\citet{alazazi2026} (\textit{preprint}) & Ridge, RF, Extra Trees & 80/20 (seed 42); 5-fold CV pada data latih; berkelompok tidak dinyatakan & Tanpa pencarian; pengaturan tetap (RF 250 pohon, ET 400 pohon) & Tanpa uji formal; rerata $\pm$ SD antar lipatan & Tidak dinyatakan \\
+\citet{yosephine2026} & LR, Ridge, RF, \textit{Gradient Boosting} & 10-fold CV dengan pengacakan (seed 42); holdout 80/20 hanya untuk \textit{permutation importance} & Tanpa pencarian; pengaturan tetap & Friedman, lalu Wilcoxon satu sisi dengan koreksi Holm pada RMSE per lipatan; seed 42 & Tidak; usulan lanjutan \\
+\citet{atici2025} & LR (diimplementasi sebagai Ridge), DT, RF, SVR, KNN, MLP, DNN & 80/20 sekali (seed 42); 5-fold untuk tuning; acak atau berkelompok tidak dinyatakan & GridSearchCV 5-fold; anggaran tidak dinyatakan & Seed 42; uji tidak dinyatakan & Tidak \\
+\citet{dal2026} & 14 algoritma & Split tidak dinyatakan; 10-fold untuk perbandingan awal & Randomized\-SearchCV 5-fold; jumlah iterasi tidak dinyatakan & Tidak dinyatakan & Tidak dinyatakan \\
+\midrule
+\textbf{Studi ini} & Dummy, linear, ridge, SVR, RF, XGBoost, MLP (rata-rata 5 seed), EBM & Holdout 80:20, RCV 10 $\times$ 3, LOSO 12 bentuk; \textit{nested} & Randomized\-SearchCV 20 $\times$ 5 lipatan dalam, sama untuk semua model & Seed 42; Friedman, Wilcoxon--Holm, Nadeau--Bengio, Kendall $\tau$, bootstrap & Ya \\
+\end{longtable}
+}
+
+\subsection{Jenis celah}
+
+Tabel~\ref{tab:celah} memetakan celah yang kami lihat ke jenisnya dan menyebut mana yang ditutup oleh studi ini. Hanya sebagian yang ditutup, dan kami menandainya demikian.
+
+\begin{table}[t]
+\centering
+\caption{Jenis celah pada ENB2012 dan statusnya dalam studi ini.}
+\label{tab:celah}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\toprule
+Jenis & Celah & Status dalam studi ini \\
+\midrule
+Metodologis (inti) & Evaluasi memakai split acak yang mengukur interpolasi antar saudara; anggaran tuning tidak setara atau tidak dilaporkan; hasil tunggal tanpa variasi. & Ditutup oleh protokol tiga skema dengan tuning setara (H1, H2, H5). \\
+Empiris (pendukung) & Belum ada, menurut pencarian kami, perbandingan satu tangga model dengan tuning setara di bawah dua protokol. & Sebagian (H3). Bukan klaim ``yang pertama''. \\
+Populasi & ENB2012 adalah 12 bentuk hasil simulasi satu alat (Ecotect). & Sebagian: LOSO menguji bentuk baru dalam simulator yang sama. Iklim lain dan bangunan nyata tidak diuji. \\
+Praktis & Perancang perlu tahu galat pada bentuk yang belum dilihat dan biaya komputasinya. & Sebagian (H4). \\
+Teoretis & Mengapa peringkat berubah; ukuran sampel efektif untuk generalisasi antar bentuk adalah 12, bukan 768. & Sebagian: ukuran sampel efektif ditunjukkan lewat jackknife dan bootstrap antar bentuk; mekanisme tetap hipotesis. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Klaim kebaruan}
+
+Klaim yang kami anggap aman: \vp{menurut pencarian kami (dua sesi pencarian web dan 10 studi eksperimen ENB2012 yang dibuka pada 15 Desember 2026), tidak ada studi yang menyatakan validasi per bentuk (\textit{leave-one-shape-out} atau \texttt{GroupKFold}) untuk membandingkan beberapa keluarga model dengan anggaran tuning yang setara.} Klaim ini lemah dalam beberapa hal: pencarian hanya lewat web umum, semua halaman dibaca lewat ringkasan alat dan bukan oleh manusia, beberapa hanya terbaca sebagian, untuk Dal hanya abstrak yang tersedia, dan artikel asli Tsanas dan Xifara belum dibaca. Kebaruan kami juga bukan pada menyadari masalahnya: \vp{\citet{yosephine2026} sudah menyebut risikonya dan mengusulkan validasi berkelompok sebagai pekerjaan lanjutan}; yang kami tambahkan adalah mengukurnya pada delapan model dengan anggaran tuning yang sama. \isi{Sebelum klaim ini dipertahankan: baca 10 PDF itu sendiri, baca Tsanas dan Xifara (2012), dan ulangi pencarian di Google Scholar atau Scopus dengan kueri di \texttt{docs/03\_search\_log.md} beserta sinonimnya.}

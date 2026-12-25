@@ -1,0 +1,81 @@
+\section{Reproduksibilitas dan ketersediaan}
+\label{sec:reproduksi}
+
+Panduan dosen meminta perangkat keras, versi perangkat lunak, dan pengaturan run dijelaskan agar orang lain dapat memperoleh angka yang sama bila menjalankan ulang dengan metode yang sama. Bagian ini mencatat apa yang kami ketahui dan apa yang belum kami uji. Rujukan umum untuk mendokumentasikan studi AI di bidang bangunan adalah \citet{hong2026}.
+
+\subsection{Lingkungan dan pengaturan run}
+\label{sec:lingkungan}
+
+Hasil utama dijalankan di Kaggle. Tabel~\ref{tab:lingkungan} merangkum lingkungannya, bersama lingkungan mesin lain yang dipakai untuk pemeriksaan ulang pada Bagian~\ref{sec:e2}. Versi pustaka yang menghasilkan angka di laporan dipatok pada \texttt{requirements.txt}: numpy 2.1.3, pandas 2.3.3, scikit-learn 1.6.1, XGBoost 3.4.1, dan interpret 0.7.8. Versi SciPy dan Matplotlib di Kaggle tidak dicatat; keduanya hanya dipakai untuk analisis dan gambar, bukan untuk model. Semua model berjalan di CPU: kode benchmark tidak memakai GPU, XGBoost memakai \texttt{tree\_method="hist"} dengan \texttt{n\_jobs=1}, dan jumlah \textit{thread} pustaka numerik (OpenMP, OpenBLAS, MKL, NumExpr) disetel ke satu secara bawaan. Pada mesin yang sama, hasil tidak bergantung pada jumlah proses paralel (uji determinisme pada data sintetis: selisih 0).
+
+\begin{table}[t]
+\centering
+\caption{Lingkungan hasil utama dan lingkungan pemeriksaan ulang (Bagian~\ref{sec:e2}). Pengaturan yang tidak dicari ada pada Bagian~\ref{sec:model}.}
+\label{tab:lingkungan}
+\small
+\input{tabel/tab_lingkungan}
+\end{table}
+
+Hasil utama berasal dari beberapa run Kaggle dengan pengaturan yang sama (Tabel~\ref{tab:run}). Run A dan B1 memakai \texttt{benchmark.py} versi awal (SHA-256 berawalan \texttt{01eb3a0d8635}); P1 sampai P4 memakai versi di repositori (berawalan \texttt{98abaf4f4484}). Selisihnya hanya penambahan (\texttt{--resume} yang menolak pengaturan berbeda, \texttt{--max-minutes}, dan \texttt{status.json}); model, ruang pencarian, skor, dan validasi silang tidak berubah. Salinan kedua versi dan selisihnya ada di \texttt{results/provenance/}. Versi pustaka tiap run P1 sampai P4 tidak diperiksa satu per satu, karena hanya keluaran gabungan yang diunduh; pengaturannya (\texttt{n\_iter}, \texttt{inner}, \texttt{k}, \texttt{repeats}, \texttt{final\_seeds}, seed) dicocokkan otomatis oleh sel penggabung. Pembagian data identik antar sesi Kaggle: 43 split (1 holdout, 12 LOSO, 30 RCV) yang muncul di dua folder sama persis, dan 86 baris \textit{dummy} ganda memberi RMSE, MAE, dan $R^2$ yang identik.
+
+\begin{table}[t]
+\centering
+\caption{Run Kaggle yang membentuk hasil utama. Jumlah baris hasil: $182+300+292=774$, dikurangi 86 baris \textit{dummy} ganda $=688$.}
+\label{tab:run}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}r@{}}
+\toprule
+Run & Model & Skema & Baris \\
+\midrule
+A & dummy, linear, ridge, SVR, RF, XGBoost, MLP & holdout, LOSO & 182 \\
+B1 & dummy, linear, ridge, SVR, XGBoost & RCV & 300 \\
+P1--P4 & RF dan MLP pada RCV (P1, P2); EBM pada holdout dan LOSO (P3) serta RCV (P4); \textit{dummy} ikut di tiap run & sesuai model & 292 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Perintah untuk mengulang}
+\label{sec:perintah}
+
+Dari akar repositori, dengan versi pustaka di \texttt{requirements.txt} dan berkas data \texttt{ENB2012\_data.csv}:
+
+{\small
+\begin{verbatim}
+pip install -r requirements.txt
+python run.py --data ENB2012_data.csv --preset full --out hasil
+python merge_runs.py results            # gabung beberapa run
+python verify_results.py results
+python make_tables.py --results results/hasil_gabungan \
+       --runs results --out tables
+python sensitivity.py results/hasil_gabungan --boot 5000
+python bias_decomposition.py results/hasil_gabungan
+python make_figures.py --results results/hasil_gabungan \
+       --out figures
+cd paper
+python3 -I skrip/buat_tabel.py      # tabel laporan dari CSV
+python3 -I skrip/cek_angka.py       # cocokkan angka di teks
+\end{verbatim}
+}
+
+Preset \texttt{full} menjalankan delapan model pada ketiga skema dengan seed 42, 20 percobaan tuning $\times$ 5 lipatan dalam, RCV 10 lipatan $\times$ 3 ulangan, dan lima seed model akhir MLP. Pada Kaggle, pekerjaan itu dibagi ke notebook preset P1 sampai P4. Indeks latih dan uji semua lipatan disimpan di \texttt{splits.json} (hash \texttt{splits.json} setiap run tercatat di \texttt{tables/reproducibility.md}), sehingga hasil run ulang dapat dibandingkan lipatan demi lipatan.
+
+\subsection{Pemeriksaan ulang di mesin lain (sebagian)}
+\label{sec:e2}
+
+Untuk menguji apakah orang lain memperoleh angka yang sama, kami menjalankan ulang lima model (dummy, linear, ridge, SVR, XGBoost) pada holdout dan LOSO di mesin lain, dengan lingkungan virtual baru yang memasang versi pustaka persis seperti di atas. Hasilnya 130 tugas tanpa galat (Tabel~\ref{tab:e2}). Tiga belas split (1 holdout, 12 LOSO) identik dengan hasil utama, dan 9.220 prediksi dapat dipasangkan satu-satu dengan $y$ sebenarnya yang identik. Hyperparameter terpilih identik pada 78 dari 78 tugas yang dituning. Selisih prediksi terbesar $6{,}0\times10^{-13}$ (XGBoost tepat 0), selisih RMSE per tugas terbesar $2{,}1\times10^{-13}$, dan selisih RMSE pooled terbesar $9{,}8\times10^{-15}$.
+
+\begin{table}[t]
+\centering
+\caption{Pemeriksaan ulang di mesin lain: selisih terhadap hasil utama (Kaggle). ``Tugas'' = satu model, satu target, satu lipatan luar.}
+\label{tab:e2}
+\small
+\input{tabel/tab_e2}
+\end{table}
+
+Batasnya perlu disebut. Ini baru lima dari delapan model; RCV, RF, MLP, dan EBM tidak dijalankan ulang. Data yang dipakai adalah salinan GitHub \texttt{elchuzade/energy\_efficiency\_dataset} (\texttt{energy.xlsx}, SHA-256 \texttt{0089fcffc1415e41\ldots}), bukan berkas yang dipakai hasil utama. Salinan itu cocok dengan hasil utama pada semua nilai target kecuali satu sel: baris berindeks 30 pada Y1 bernilai 6,366 di salinan GitHub dan 6,37 pada hasil utama. Sel itu kami samakan dengan hasil utama sebelum menjalankan ulang. \isi{cek nilai sel ini (Y1, baris indeks 30) pada berkas UCI asli}. Pemeriksaan ini menunjukkan bahwa angka dapat diulang pada mesin lain sampai presisi mesin untuk bagian yang diuji; ia tidak membuktikan hal yang sama untuk model dan skema yang belum diuji.
+
+\subsection{Ketersediaan kode dan data}
+\label{sec:ketersediaan}
+
+Kode, indeks split, hasil per tugas, tabel, dan gambar ada di repositori \isi{URL GitHub, hash commit, dan DOI arsip (mis. Zenodo) bila ada}. Skrip pembuat tabel dan pemeriksa angka laporan ini ada di \texttt{paper/skrip/}, dan data serta skrip untuk dua analisis tambahan (uji saudara dan pemeriksaan ulang) ada di \texttt{paper/bukti\_tambahan/}. Data berasal dari UCI Machine Learning Repository \citep{uci2012}; hasil utama membaca \texttt{ENB2012\_data.csv} dari salinan dataset Kaggle tim. \isi{SHA-256 \texttt{ENB2012\_data.csv} dan sumber aslinya. Cara: \texttt{sha256sum ENB2012\_data.csv} (Linux/Mac) atau \texttt{Get-FileHash ENB2012\_data.csv -Algorithm SHA256} (PowerShell)}. Sebagai sidik jari tambahan, 768 nilai $y$ di \texttt{preds.csv} punya 586 nilai Y1 unik (rata-rata 22,307; terkecil 6,01; terbesar 43,10) dan 636 nilai Y2 unik (rata-rata 24,588; terkecil 10,90; terbesar 48,03).

@@ -1,0 +1,51 @@
+\section{Pembahasan dan analisis eksploratif}
+\label{sec:eksploratif}
+
+Bagian ini dibuat setelah hasil utama terlihat. Isinya bukan pengujian hipotesis yang ditetapkan lebih dulu, dan mekanisme yang kami ajukan tetap hipotesis.
+
+\subsection{Galat pada bentuk baru hampir seluruhnya berupa pergeseran tingkat}
+\label{sec:geser}
+
+Penguraian pada Persamaan~\ref{eq:dekomposisi} memberi gambaran yang tajam (Tabel~\ref{tab:offset}). Untuk model non-\textit{dummy}, 83,2\% sampai 99,6\% galat kuadrat LOSO berupa pergeseran tingkat seluruh bentuk, sedangkan RMSE di dalam bentuk hanya 0,73 sampai 1,75 (pada \textit{dummy}: 3,05 dan 2,66). Artinya sebagian besar pengaruh orientasi, luas kaca, dan distribusi kaca di dalam satu bentuk tertangkap oleh model; yang meleset adalah tingkat beban rata-rata bentuk yang baru itu.
+
+\begin{table}[t]
+\centering
+\caption{Penguraian galat LOSO (Persamaan~\ref{eq:dekomposisi}). ``Geser'': bagian galat kuadrat yang berupa pergeseran tingkat seluruh bentuk. ``Dalam'': RMSE di dalam bentuk. Sumber: \texttt{bias\_decomposition.csv}, dihitung dari \texttt{preds.csv} dan dicocokkan ke \texttt{summary.csv}.}
+\label{tab:offset}
+\small
+\input{tabel/tab_offset}
+\end{table}
+
+Ini penguraian aljabar, bukan penjelasan sebab. Satu hipotesis yang cocok dengan angka itu: pada split acak, baris dari bentuk yang sama muncul di data latih dan data uji, dan karena $X_1$ sampai $X_5$ tetap di dalam satu bentuk, mengenali bentuk sama dengan mengetahui tingkat bebannya. Pada LOSO, informasi itu hilang. Bagian~\ref{sec:saudara} menguji hipotesis ini secara langsung.
+
+Hubungan antara RC dan tingkat beban rata-rata tidak monoton (Tabel~\ref{tab:bentuk}): RC 0,82 (H 7,0) punya rata-rata Y1 25,6, lebih rendah daripada kedua tetangganya pada tinggi yang sama, RC 0,79 (38,6) dan RC 0,86 (28,6). Semua model non-\textit{dummy} menaksir RC 0,82 terlalu tinggi (bias rata-rata $+5{,}0$ sampai $+9{,}5$ pada Y1 dan $+6{,}2$ sampai $+10{,}8$ pada Y2) dan RC 0,79 terlalu rendah ($-7{,}4$ sampai $-12{,}7$ pada Y1 dan $-7{,}8$ sampai $-12{,}2$ pada Y2). Pada RC 0,82, \textit{dummy} bahkan lebih baik daripada semua model: rata-rata bentuk itu hanya 3,5 dari rata-rata data latih pada Y1, yang terkecil dari 12 bentuk (berikutnya 5,8), sedangkan model yang mempelajari tren dari bentuk lain meleset lebih jauh. Karena RC 0,82 terletak \emph{di antara} bentuk lain pada sumbu RC, penjelasan ``model tidak bisa mengekstrapolasi'' saja tidak cukup. Dugaan yang lebih dekat ke data adalah bahwa 12 bentuk hanya memberi 12 titik tingkat, dan fungsinya dari satu bentuk ke bentuk lain tidak mulus. Ini tetap hipotesis.
+
+MLP pada LOSO Y1 punya RMSE pooled 12,331, lebih buruk daripada prediksi rata-rata (rasio 1,13), dan RC 0,76 (H 7,0) saja menyumbang 67\% galat kuadratnya. Variasi antar seed besar: simpangan baku antar lima seed pada RMSE rata-rata lipatan LOSO Y1 adalah 1,79 (terkecil 6,27, terbesar 10,64). Model akhir MLP adalah rata-rata lima seed, tetapi tuningnya memakai satu seed, jadi posisi MLP yang rendah pada LOSO sebaiknya tidak dibaca sebagai kesimpulan tentang jaringan saraf pada umumnya.
+
+\subsection{Uji langsung peran baris saudara (eksploratif)}
+\label{sec:saudara}
+
+Penguraian di atas cocok dengan gagasan bahwa skor split acak yang baik berasal dari baris saudara di data latih, tetapi belum menguji gagasan itu. Kami mengujinya dengan satu eksperimen tambahan yang dibuat setelah semua hasil utama terlihat. Untuk setiap bentuk $g$ kami menyisihkan 16 baris uji acak dari bentuk itu. Data latih adalah 11 bentuk lain (704 baris) ditambah $m$ baris dari 48 baris sisa bentuk $g$, dengan $m\in\{0,2,6,12,24,48\}$ (himpunan bersarang). Hyperparameter sama dengan yang dipilih nested CV LOSO untuk bentuk itu, tanpa tuning ulang. Percobaan diulang dua kali dengan undian baris yang berbeda, jadi ada 384 baris uji per model, target, dan $m$. Hanya empat model yang dijalankan: linear, ridge, SVR, dan XGBoost. Pada $m=0$ prediksinya harus sama dengan prediksi LOSO utama, dan memang sama: selisih terbesar $5{,}7\times10^{-13}$ pada linear, ridge, dan SVR, serta $1{,}9\times10^{-6}$ pada XGBoost (prediksi XGBoost disimpan sebagai \textit{float32} dengan delapan angka penting).
+
+\begin{table}[t]
+\centering
+\caption{RMSE pada 16 baris uji per bentuk (384 baris uji gabungan) menurut jumlah baris saudara $m$ di data latih. Kolom terakhir: jumlah bentuk (dari 12) yang RMSE-nya lebih rendah pada $m=48$ daripada pada $m=0$. Eksploratif.}
+\label{tab:e1}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tabel/tab_e1}
+\end{table}
+
+Pada semua delapan pasangan model dan target, RMSE membaik pada 12 dari 12 bentuk ketika $m$ naik dari 0 ke 48 (Tabel~\ref{tab:e1}). XGBoost paling responsif: pada Y1, RMSE turun dari 5,95 menjadi 2,21 hanya dengan dua baris saudara (turun 63\%), lalu menjadi 0,55 pada $m=48$. Rasio RMSE $m=48$ terhadap $m=0$ adalah 0,09 (interval bootstrap 95\% antar bentuk [0,06; 0,16]) pada Y1 dan 0,22 ([0,10; 0,36]) pada Y2. Ridge hampir tidak bergerak dengan dua baris (sekitar 1\%), sedangkan SVR dan regresi linear membaik bertahap.
+
+Hasil ini sejalan dengan hipotesis bahwa skor split acak yang tinggi terutama datang dari kehadiran saudara, dan bahwa model fleksibel (XGBoost) memanfaatkannya jauh lebih besar daripada model linear. Batasnya jelas: hanya empat model, dua ulangan, dan 16 baris uji per bentuk; hyperparameter berasal dari LOSO sehingga bukan yang terbaik untuk setiap $m$; dan eksperimen ini tidak memisahkan ``mengenali bentuk'' dari ``mendapat lebih banyak data''. Kami menyajikannya sebagai petunjuk mekanisme, bukan pembuktian.
+
+\subsection{Implikasi untuk pelaporan dan pemakaian}
+\label{sec:implikasi}
+
+Pertama, bila data berasal dari beberapa kelompok yang berbagi fitur, seperti 12 bentuk di sini, laporan sebaiknya memuat skor validasi per kelompok di samping skor split acak, dan menyebut jenis split yang dipakai. Kedua, kalimat ``model X terbaik'' dari split acak tidak memberi tahu model mana yang terbaik pada bentuk baru; pada data ini, model terbaik di split acak (XGBoost) tidak lagi unggul pada LOSO, dan 12 bentuk tidak cukup untuk memilih penggantinya. Ketiga, bagi perancang yang memakai model pengganti pada bentuk baru, galat terbaik sekitar 4,25 (sekitar 40\% galat prediksi rata-rata) adalah angka yang lebih relevan daripada 0,3 sampai 0,7 dari split acak. Uji tambahan menunjukkan bahwa beberapa simulasi dari bentuk baru itu sendiri dapat menurunkan galat model fleksibel dengan tajam; ini patut diuji pada data lain sebelum dijadikan saran.
+
+\subsection{Kewajaran terhadap penelitian lain}
+\label{sec:kewajaran}
+
+\vp{Skor split acak kami berada pada kisaran studi lain yang memakai ENB2012. XGBoost kami mendapat RMSE pemanasan 0,330 pada RCV, sedangkan model terbaik studi lain melaporkan 0,34 sampai 0,60 \citep{dal2026,atici2025,yosephine2026,alazazi2026}. Pipeline kami tidak tampak rusak, dan selisih RCV--LOSO paling mudah dijelaskan oleh protokol evaluasinya: tiga skema memakai kode yang sama dan hanya berbeda pada pembagian data. Perbandingan antar studi tetap tidak apel-dengan-apel karena pembagian data dan tuning mereka berbeda. Dari bagian studi-studi itu yang dapat kami baca, tidak satu pun melaporkan galat pada bentuk yang tidak terlihat. Salah satu di antaranya \citep{atici2025} menyebut bahwa penerapan pada bangunan nyata memerlukan validasi pada data empiris, dan satu lagi \citep{yosephine2026} mengakui dalam keterbatasannya bahwa validasi silang acak dapat menaruh konfigurasi yang berdekatan di data latih dan validasi, lalu mengusulkan validasi berkelompok sebagai pekerjaan lanjutan.}

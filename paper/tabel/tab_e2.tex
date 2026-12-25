@@ -1,0 +1,14 @@
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Tugas & Dituning & HP identik & maks $|\Delta\hat{y}|$ & maks $|\Delta\mathrm{RMSE}|$ \\
+\midrule
+Dummy & 26 & 0 & -- & $3{,}6\times10^{-15}$ & 0 \\
+Linear & 26 & 0 & -- & $4{,}3\times10^{-14}$ & $1{,}8\times10^{-15}$ \\
+Ridge & 26 & 26 & 26/26 & $6{,}0\times10^{-13}$ & $9{,}8\times10^{-15}$ \\
+SVR & 26 & 26 & 26/26 & $5{,}8\times10^{-13}$ & $4{,}0\times10^{-15}$ \\
+XGBoost & 26 & 26 & 26/26 & 0 & 0 \\
+\midrule
+Semua & 130 & 78 & 78/78 & $6{,}0\times10^{-13}$ & $9{,}8\times10^{-15}$ \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,394 @@
+PEMERIKSAAN ANGKA LAPORAN: 120 OK, 0 GAGAL
+Repo: enb2012-validation-benchmark
+
+[OK] 12 bentuk, masing-masing 64 baris  -> 12 bentuk; n=[64]
+[OK] setiap RC hanya dimiliki satu bentuk  -> 12 nilai X1 unik
+[OK] X1..X5 tetap di dalam bentuk dan ada 12 kombinasi
+[OK] nilai target unik  -> hanya 586 nilai Y1 serta 636 nilai Y2 yang unik dari 768 baris
+[OK] 768 baris Y1
+[OK] 768 baris Y2
+[OK] sidik jari Y1  -> 586 nilai Y1 unik (rata-rata 22,307; terkecil 6,01; terbesar 43,10)
+[OK] sidik jari Y2  -> 636 nilai Y2 unik (rata-rata 24,588; terkecil 10,90; terbesar 48,03)
+[OK] saudara holdout (pendahuluan)  -> Pada data kami, 100% baris uji pada holdout 80:20 punya saudara di data latih (median 50 baris), begitu juga 100% baris uji pada lipatan pertama validasi silang 10-fold (median 56 baris); pada validasi yang menahan satu bentuk utuh, angkanya 0%
+[OK] saudara (metode)  -> Pada holdout, 100% baris uji punya saudara di data latih (median 50 saudara per baris uji); pada lipatan pertama RCV 100% (median 56); pada LOSO 0%
+[OK] ukuran holdout  -> dengan N=154 pada holdout dan N=768 pada LOSO
+[OK] holdout 614/154
+[OK] RCV 30 lipatan, latih ≈691, uji ≈77  -> 30 lipatan; latih 691.2; uji 76.8
+[OK] LOSO 12 lipatan, latih 704, uji 64
+[OK] 43 split dikunci (1+12+30)
+[OK] RMSE pooled RCV = rata-rata atas 3 ulangan (dari preds.csv)  -> selisih terbesar 1.78e-15 (preds.csv memakai float32 untuk sebagian kolom)
+[OK] RMSE pooled LOSO dari RMSE per bentuk sama dengan summary (semua model, kedua target)
+[OK] tabel gap (generalization_gap.csv) = summary.csv, dan G = LOSO/RCV
+[OK] 688 baris  -> (16 holdout, 192 LOSO, 480 RCV; delapan model × dua target)
+[OK] total 688 baris tanpa galat  -> 688 baris
+[OK] baris per run  -> Jumlah baris hasil: 182+300+292=774, dikurangi 86 baris dummy ganda =688
+[OK] 774 - 86 = 688
+[OK] catatan penggabungan menyebut 86 baris dummy ganda dan 43 split sama
+[OK] SHA-256 benchmark_runA_B1.py berawalan 01eb3a0d8635  -> 01eb3a0d8635
+[OK] SHA-256 benchmark.py repo berawalan 98abaf4f4484  -> 98abaf4f4484
+[OK] SHA-256 di teks  -> SHA-256 berawalan 01eb3a0d8635); P1 sampai P4 memakai versi di repositori (berawalan 98abaf4f4484)
+[OK] semua R2 label diacak (rata-rata dan maks) negatif  -> rata-rata -0.312..-0.016
+[OK] R2 label diacak  -> antara -0,02 dan -0,31, sebagaimana mestinya
+[OK] H1 skor RCV xgb  -> RMSE RCV 0,330 untuk Y1 dan 0,693 untuk Y2, dengan R^2 pooled 0,999 dan 0,995
+[OK] H1 LOSO xgb  -> Pada LOSO galat XGBoost menjadi 5,875 dan 6,130, yaitu naik 17,82 kali (Y1) dan 8,85 kali (Y2)
+[OK] H1 rentang gap  -> mengalami kenaikan, antara 1,45 dan 27,07 kali
+[OK] ridge dan linear punya gap terkecil pada kedua target  -> {'Y1': ['ridge', 'linear'], 'Y2': ['ridge', 'linear']}
+[OK] H1 gap terbesar  -> sedangkan XGBoost, MLP, dan RF naik paling besar pada kedua target; XGBoost dan MLP juga yang punya galat acak terkecil pada keduanya
+[OK] H1 gap ridge dan linear  -> naik paling kecil (1,50 dan 1,67 pada Y1; 1,45 dan 1,66 pada Y2)
+[OK] XGBoost, MLP, RF punya tiga gap terbesar; XGBoost dan MLP punya dua galat acak terkecil (Y1)  -> gap terbesar: ['mlp', 'rf', 'xgb']; galat acak terkecil: ['mlp', 'xgb']
+[OK] XGBoost, MLP, RF punya tiga gap terbesar; XGBoost dan MLP punya dua galat acak terkecil (Y2)  -> gap terbesar: ['mlp', 'rf', 'xgb']; galat acak terkecil: ['mlp', 'xgb']
+[OK] gap dummy sama (dibulatkan) pada kedua target  -> 1.0816, 1.0825
+[OK] H1 dummy  -> Model dummy nyaris tidak berubah (1,08)
+[OK] H1 R2  -> XGBoost turun dari 0,999 ke 0,660 pada Y1 dan dari 0,995 ke 0,584 pada Y2, dan MLP pada Y1 turun dari 0,998 ke -0,495, lebih buruk
+[OK] R2 LOSO MLP Y1 negatif
+[OK] holdout xgb Y1  -> (XGBoost Y1: 0,379 pada holdout dan 0,330 pada RCV)
+[OK] CI holdout  -> adalah [0,313; 0,444]
+[OK] holdout memakai 154 baris uji
+[OK] pemenang RMSE: RCV xgb (Y1,Y2); LOSO svr (Y1), ebm (Y2)  -> {('Y1', 'randomcv'): 'xgb', ('Y1', 'loso'): 'svr', ('Y2', 'randomcv'): 'xgb', ('Y2', 'loso'): 'ebm'}
+[OK] pemenang peringkat Friedman LOSO: svr pada kedua target  -> {('Y1', 'loso'): 'svr', ('Y2', 'loso'): 'svr'}
+[OK] tau RCV-LOSO sama pada Y1 dan Y2
+[OK] tau RCV-LOSO  -> adalah -0,33 pada Y1 dan Y2 (p=0,381; Tabel
+[OK] tau holdout  -> hampir sama dengan RCV (τ=0,90) tetapi tidak dengan LOSO (τ=-0,43)
+[OK] tau holdout sama pada kedua target
+[OK] aturan H2: tau < 0,5 pada kedua target
+[OK] linear dan ridge hampir identik pada RCV (selisih RMSE < 0,001)  -> {'Y1': 0.0002511122021982004, 'Y2': 0.0001003578714384723}
+[OK] Friedman LOSO  -> tidak menolak kesetaraan: p=0,448 untuk Y1 dan p=0,195 untuk Y2
+[OK] p Holm terkecil: MLP lawan SVR pada Y2  -> ('Y2', 'mlp', 'svr', 0.05126953125)
+[OK] H3 pasangan LOSO  -> Dari 42 pasangan (21 per target), tidak satu pun signifikan setelah koreksi Holm; p Holm terkecil adalah 0,0513 (MLP lawan SVR pada Y2)
+[OK] 0 pasangan signifikan pada LOSO
+[OK] rentang peringkat LOSO  -> Rata-rata peringkat LOSO berada antara 3,25 dan 5,42
+[OK] Friedman RCV p < 0,001 pada kedua target
+[OK] RCV pasangan signifikan  -> Friedman p<0,001 pada kedua target dan 35 dari 42 pasangan signifikan
+[OK] selisih RMSE tidak mencakup nol: Y1 = mlp, rf; Y2 = xgb, mlp, rf  -> {'Y1': ['mlp', 'rf'], 'Y2': ['mlp', 'rf', 'xgb']}
+[OK] CI selisih (eksploratif)  -> untuk MLP ([2,54; 13,84]) dan RF ([0,26; 3,96]) pada Y1, serta untuk XGBoost ([0,16; 4,03]), MLP ([1,77; 5,08]), dan RF ([0,63; 3,62]) pada Y2
+[OK] model LOSO terbaik: SVR (Y1), EBM (Y2)  -> {'Y1': 'svr', 'Y2': 'ebm'}
+[OK] H4 galat terbaik  -> Galat LOSO terbaik adalah 4,248 untuk Y1 (SVR) dan 4,256 untuk Y2 (EBM), sekitar 39% dan 41% dari galat dummy
+[OK] galat terbaik di bulatan 4,25 pada kedua target  -> 4.2480; 4.2559
+[OK] memangkas galat sekitar 60%  -> {'Y1': 0.6109694628594512, 'Y2': 0.5870567402009018}
+[OK] galat acak terbaik 0,3 sampai 0,7
+[OK] H4 rentang SVR Y1  -> RMSE SVR pada Y1 berkisar dari 0,75 (RC 0,69) sampai 8,63 (RC 0,79)
+[OK] H4 rentang EBM Y2  -> dan RMSE EBM pada Y2 dari 0,65 (RC 0,66) sampai 9,70 (RC 0,79)
+[OK] H4 waktu tuning  -> adalah 286,0 detik untuk EBM, 96,7 untuk MLP, 79,8 untuk RF, 14,7 untuk XGBoost, 10,8 untuk SVR, dan 1,9 untuk ridge
+[OK] H4 rasio EBM/SVR  -> EBM kira-kira 27 kali lebih lama daripada SVR
+[OK] galat terbaik sekitar 40% galat dummy pada kedua target  -> {'Y1': 0.389, 'Y2': 0.413}
+[OK] abstrak galat terbaik  -> Galat terbaik pada bentuk baru sekitar 4,25, atau sekitar 40% galat prediksi rata-rata
+[OK] pembahasan galat terbaik  -> galat terbaik sekitar 4,25 (sekitar 40% galat prediksi rata-rata) adalah angka yang lebih relevan
+[OK] kesimpulan galat terbaik  -> Galat terbaik sekitar 4,25, atau sekitar 40% galat prediksi rata-rata.
+[OK] pustaka: rentang di pendahuluan  -> melaporkan RMSE pemanasan model terbaiknya antara 0,34 dan 0,60 dengan R^2 antara 0,99 dan 0,999
+[OK] pustaka: rentang di pembahasan  -> sedangkan model terbaik studi lain melaporkan 0,34 sampai 0,60
+[OK] jackknife Y1: SVR digantikan ridge atau EBM  -> {'pemimpin': 'svr', 'berganti': [('RC=0.66 H=3.5', 'ridge'), ('RC=0.69 H=3.5', 'ridge'), ('RC=0.74 H=3.5', 'ridge'), ('RC=0.79 H=7.0', 'ridge'), ('RC=0.82 H=7.0', 'ebm'), ('RC=0.98 H=7.0', 'ridge')]}
+[OK] jackknife Y2: EBM digantikan SVR ketika RC 0,76 (H 7,0) dibuang  -> {'pemimpin': 'ebm', 'berganti': [('RC=0.76 H=7.0', 'svr')]}
+[OK] H5 jackknife  -> pemimpin berganti pada 6 dari 12 pembuangan pada Y1 (SVR digantikan ridge atau EBM) dan pada 1 dari 12 pada Y2
+[OK] H5 peluang terbaik  -> Peluang menjadi yang terbaik hanya 0,39 untuk SVR pada Y1 dan 0,66 untuk EBM pada Y2
+[OK] H5 lebar interval  -> adalah 3,3 (Y1) dan 3,8 (Y2), atau 78% dan 88% dari nilai RMSE-nya
+[OK] dua bentuk terbanyak galatnya: RC 0,79 dan 0,82 (H 7,0)
+[OK] H5 ambang rata  -> dua dari 12 bentuk akan menyumbang 16,7%
+[OK] H5 konsentrasi  -> Pada EBM sumbangannya 77% (Y1) dan 70% (Y2), dan pada ridge 68% dan 60%
+[OK] semua model non-dummy punya RMSE >= 5 pada RC 0,79 dan 0,82 untuk kedua target  -> minimum 5.080
+[OK] H5 RC 0,76  -> RC 0,76 (H 7,0) kecil untuk EBM dan ridge pada Y1 (1,49 dan 1,85) tetapi besar untuk XGBoost dan MLP (13,54 dan 35,04)
+[OK] H5 RC 0,74  -> RC 0,74 (H 3,5) besar untuk RF (11,13) dan sedang untuk XGBoost (5,97)
+[OK] ringkasan H1  -> XGBoost (RMSE RCV terendah): G=17,82 (Y1) dan 8,85 (Y2)
+[OK] ringkasan H3  -> Friedman LOSO p=0,448 dan 0,195; 0 dari 42 pasangan signifikan setelah Holm
+[OK] ringkasan H4  -> Galat LOSO terbaik 4,248 (SVR, Y1) dan 4,256 (EBM, Y2), sekitar 39% dan 41% galat dummy
+[OK] ringkasan H5  -> Pemimpin berganti pada 6 dari 12 pembuangan bentuk (Y1) dan 1 dari 12 (Y2)
+[OK] geser tingkat  -> Untuk model non-dummy, 83,2% sampai 99,6% galat kuadrat LOSO berupa pergeseran tingkat seluruh bentuk, sedangkan RMSE di dalam bentuk hanya 0,73 sampai 1,75 (pada dummy: 3,05 dan 2,66)
+[OK] geser tingkat (abstrak)  -> 83% sampai 99,6% galat kuadrat model non-dummy berupa pergeseran tingkat beban satu bentuk penuh
+[OK] geser tingkat (kesimpulan)  -> Sebesar 83% sampai 99,6% galat kuadrat model non-dummy adalah pergeseran tingkat beban satu bentuk penuh
+[OK] rata-rata Y1 bentuk  -> RC 0,82 (H 7,0) punya rata-rata Y1 25,6, lebih rendah daripada kedua tetangganya pada tinggi yang sama, RC 0,79 (38,6) dan RC 0,86 (28,6)
+[OK] semua model non-dummy menaksir RC 0,82 terlalu tinggi dan RC 0,79 terlalu rendah
+[OK] bias RC 0,82 dan 0,79  -> (bias rata-rata +5,0 sampai +9,5 pada Y1 dan +6,2 sampai +10,8 pada Y2) dan RC 0,79 terlalu rendah (-7,4 sampai -12,7 pada Y1 dan -7,8 sampai -12,2 pada Y2)
+[OK] RC 0,82 punya selisih terkecil dari rata-rata data latih (dummy, Y1)  -> 3.54 dan berikutnya 5.82
+[OK] dummy RC 0,82  -> rata-rata bentuk itu hanya 3,5 dari rata-rata data latih pada Y1, yang terkecil dari 12 bentuk (berikutnya 5,8)
+[OK] dummy lebih baik daripada semua model pada RC 0,82 (Y1)  -> dummy 4.78; model terbaik 5.08
+[OK] dummy lebih baik daripada semua model pada RC 0,82 (Y2)  -> dummy 4.61; model terbaik 6.39
+[OK] MLP LOSO Y1  -> MLP pada LOSO Y1 punya RMSE pooled 12,331, lebih buruk daripada prediksi rata-rata (rasio 1,13), dan RC 0,76 (H 7,0) saja menyumbang 67% galat kuadratnya
+[OK] MLP sebaran seed  -> adalah 1,79 (terkecil 6,27, terbesar 10,64)
+[OK] E1 cek diri  -> selisih terbesar 5,7×10^-13 pada linear, ridge, dan SVR, serta 1,9×10^-6 pada XGBoost
+[OK] E1: 384 baris uji per model, target, m  -> 384 baris; 2 ulangan
+[OK] E1: 8 pasangan model-target membaik pada 12/12 bentuk  -> {('linear', 'Y1'): 12, ('linear', 'Y2'): 12, ('ridge', 'Y1'): 12, ('ridge', 'Y2'): 12, ('svr', 'Y1'): 12, ('svr', 'Y2'): 12, ('xgb', 'Y1'): 12, ('xgb', 'Y2'): 12}
+[OK] E1 xgb Y1  -> pada Y1, RMSE turun dari 5,95 menjadi 2,21 hanya dengan dua baris saudara (turun 63%), lalu menjadi 0,55 pada m=48
+[OK] E1 rasio  -> adalah 0,09 (interval bootstrap 95% antar bentuk [0,06; 0,16]) pada Y1 dan 0,22 ([0,10; 0,36]) pada Y2
+[OK] E1 ridge  -> Ridge hampir tidak bergerak dengan dua baris (sekitar 1%)
+[OK] E1: ridge ≈1% juga pada Y2  -> 0.0112
+[OK] E1 SVR dan linear membaik bertahap
+[OK] implikasi dan kesimpulan 63%  -> dua baris saudara saja menurunkan RMSE XGBoost sekitar 63% pada Y1
+[OK] SVR memilih kombinasi yang sama pada 60 dari 60 fit RCV  -> 60 fit; 1 kombinasi: {"model__regressor__C": 624.5139574743067, "model__regressor__epsilon": 0.08536189862866832, "model__regressor__gamma": 0.2661901888489056}
+[OK] SVR kombinasi  -> memilih kombinasi yang sama (C=625, γ=0,266, ε=0,0854) pada 60 dari 60 fit RCV
+[OK] E2: 13 split identik, y_true identik, 0 galat
+[OK] E2 ringkas  -> Hasilnya 130 tugas tanpa galat
+[OK] E2 split dan prediksi  -> Tiga belas split (1 holdout, 12 LOSO) identik dengan hasil utama, dan 9.220 prediksi dapat dipasangkan satu-satu
+[OK] E2 hyperparameter  -> Hyperparameter terpilih identik pada 78 dari 78 tugas yang dituning
+[OK] E2 selisih  -> Selisih prediksi terbesar 6,0×10^-13 (XGBoost tepat 0), selisih RMSE per tugas terbesar 2,1×10^-13, dan selisih RMSE pooled terbesar 9,8×10^-15
+[OK] E2: selisih XGBoost tepat 0
+[OK] E2: lingkungan: pustaka sama, mesin beda
+
+KALIMAT BERANGKA YANG TIDAK TERCAKUP PEMERIKSAAN (269); baca manusia:
+- documentclass[preprint,11pt,authoryear]elsarticle usepackage[T1]fontenc usepackagelmodern usepackage[main=indonesian,provide=*]babel usepackageamssymb,amsmath usepackagebooktabs,array,multirow,longtable newcolumntypeP[1]>raggedrightarraybackslashp#1 usepackage
+- #1] newcommandvp[1]textcolororange!80!black#1 newcommandRMSEmathrmRMSE abstracttitleAbstrak keywordtitleKata kunci myfooter[L]Laporan proyek akhir Supervised Machine Learning, KELOMPOK 1, Desember 2026 (draf) journalSupervised Machine Learning, Institut Teknol
+- Benchmark Delapan Model Regresi pada Data Energy Efficiency (ENB2012) author[its]Constantine Calvin Gosal Jo author[its]Mochammad Dafy Irwansyah author[its]Difta Raditya Pratama author[its]Yafi Muhammad Faldin affiliation[its]organization=Sains Data, Institut 
+- Padahal 768 baris data itu hanyalah 12 bentuk bangunan dengan 64 variasi orientasi dan kaca per bentuk, sehingga hampir setiap baris uji punya "saudara" di data latih.
+- Delapan model (dummy, linear, ridge, SVR, random forest, XGBoost, MLP, dan EBM) dibandingkan dalam satu pipeline nested dengan anggaran tuning yang sama (20 percobaan × 5 lipatan dalam) pada tiga skema validasi:
+- holdout 80:20, validasi silang acak 10 × 3, dan leave-one-shape-out (LOSO, 12 bentuk).
+- XGBoost, model dengan skor acak terbaik, mengalami kenaikan RMSE 17,8 kali (Y1) dan 8,85 kali (Y2) pada LOSO.
+- Peringkat model berubah (Kendall τ=-0,33 pada kedua target), dan pada LOSO tidak satu pun dari 42 pasangan model berbeda nyata setelah koreksi Holm.
+- Pada ENB2012, skor split acak bukan indikator kinerja pada bentuk bangunan baru.
+- Temuan ini terbatas pada 12 bentuk hasil simulasi.
+- endabstract beginkeyword ENB2012 sep validasi leave-one-shape-out sep data berkelompok sep beban pemanas dan pendingin sep nested cross-validation sep perbandingan model endkeyword endfrontmatter inputbagian/1_pendahuluan inputbagian/2_pustaka inputbagian/3_me
+- Salah satu dataset yang paling sering dipakai untuk melatih dan membandingkan model semacam itu adalah Energy Efficiency (ENB2012;
+- citealptsanas2012):
+- 768 bangunan hasil simulasi dengan delapan fitur desain dan dua target, yaitu beban pemanas (Y1) dan beban pendingin (Y2).
+- Studi-studi terbaru melaporkan RMSE pemanasan model terbaiknya antara 0,34 dan 0,60 dengan R^2 antara 0,99 dan 0,999 citepdal2026,atici2025,yosephine2026,alazazi2026.
+- Skor setinggi itu patut ditanyai, karena 768 baris tersebut bukan 768 pengamatan yang saling bebas.
+- Delapan fitur terdiri atas lima ukuran geometri yang hanya ditentukan oleh bentuk dasar bangunan (kekompakan relatif X_1, luas permukaan X_2, luas dinding X_3, luas atap X_4, dan tinggi X_5) dan tiga fitur variasi (orientasi X_6, luas kaca X_7, dan distribusi 
+- Hanya ada 12 kombinasi X_1–X_5, yaitu 12 bentuk, dan setiap bentuk muncul 64 kali dengan orientasi dan konfigurasi kaca yang berbeda.
+- Bila baris dibagi secara acak, hampir setiap baris uji punya baris saudara di data latih, yaitu baris dari bentuk yang sama dengan X_1–X_5 identik.
+- Dari 10 studi eksperimen pada ENB2012 yang kami buka (Tabel reftab:pustaka), empat menyatakan pembagian acak, enam tidak menyebut apakah pembagiannya acak atau berkelompok, dan tidak satu pun menyatakan validasi per bentuk.
+- Panduan dokumentasi studi AI di bidang bangunan yang terbit baru-baru ini mencatat bahwa banyak studi kurang mendokumentasikan data, algoritma, prosedur pelatihan, dan metode validasi citephong2026.
+- (1) Protokol tiga skema validasi dalam satu pipeline nested dengan anggaran tuning yang sama untuk semua model, disertai ukuran gap yang sederhana, yaitu rasio RMSE validasi per bentuk terhadap RMSE validasi acak.
+- (2) Bukti empiris pada ENB2012 untuk delapan model:
+- skor acak melebih-lebihkan kinerja pada bentuk baru, peringkat model berubah, dan pada 12 bentuk model-model itu tidak dapat dibedakan secara statistik.
+- (3) Analisis eksploratif atas penyebabnya:
+- (4) Kode, indeks split, log, dan tabel yang dapat diulang, termasuk pemeriksaan ulang sebagian di mesin lain.
+- skor split acak yang mendekati R^2=0,999 tidak memberi tahu perancang berapa galat yang akan dihadapi pada bentuk baru, dan model yang tampak terbaik di split acak tidak otomatis terbaik di sana.
+- sectionPenelitian terdahulu dan celah labelsec:pustaka subsectionPerbandingan studi pada ENB2012 Tabel reftab:pustaka merangkum 10 studi eksperimen pada ENB2012 yang kami buka pada 15 Desember 2026, dengan kolom yang sama untuk setiap studi.
+- Metadata dan isi tiap baris kami periksa ulang lewat web pada 23 Desember 2026;
+- (uji-t berpasangan dengan Bonferroni pada 10 split acak) dan Yosephine dkk.
+- footnotesize setlengthtabcolsep3pt renewcommandarraystretch1.15 beginlongtable@P0.12textwidthP0.17textwidthP0.21textwidthP0.16textwidthP0.17textwidthP0.09textwidth@ captionPerbandingan studi eksperimen pada ENB2012 yang kami buka (15 Desember 2026) dan kami pe
+- labeltab:pustaka toprule Studi & Model & Validasi & Tuning & Uji statistik, seed & Per bentuk midrule endfirsthead multicolumn6@l@Tabel thetable (lanjutan) toprule Studi & Model & Validasi & Tuning & Uji statistik, seed & Per bentuk midrule endhead bottomrule 
+- 10-fold juga disebut, uraian tidak konsisten;
+- metode dan anggaran tidak dinyatakan & Tidak dinyatakan & Tidak dinyatakan citetchaganti2022 & Ensemble 3RF;
+- pembanding KNN, LR, RF, GAM, MLP, model deep learning & 80/20 dan 10-fold;
+- anggaran tidak dinyatakan & Uji tidak dinyatakan & Tidak dinyatakan citetkeles2025 & LightGBM, CatBoost, XGBoost, DT, RF, ET, LR, SVR (dengan seleksi fitur metaheuristik) & Acak 80/20, seed tetap & Tidak dituning (parameter bawaan) & Tampaknya satu run;
+- tanpa uji & Tidak citetansar2025 & KAN dan MLP & 80/20;
+- jumlah percobaan tidak dinyatakan & Tidak dinyatakan & Tidak dinyatakan citetwang2026cfnn & CFNN dan pembanding & 10 split acak 65:5:30 & Tidak dinyatakan & 10 split;
+- uji-t berpasangan dengan Bonferroni & Tidak citetalazazi2026 (preprint) & Ridge, RF, Extra Trees & 80/20 (seed 42);
+- 5-fold CV pada data latih;
+- pengaturan tetap (RF 250 pohon, ET 400 pohon) & Tanpa uji formal;
+- rerata pm SD antar lipatan & Tidak dinyatakan citetyosephine2026 & LR, Ridge, RF, Gradient Boosting & 10-fold CV dengan pengacakan (seed 42);
+- holdout 80/20 hanya untuk permutation importance & Tanpa pencarian;
+- seed 42 & Tidak;
+- usulan lanjutan citetatici2025 & LR (diimplementasi sebagai Ridge), DT, RF, SVR, KNN, MLP, DNN & 80/20 sekali (seed 42);
+- 5-fold untuk tuning;
+- acak atau berkelompok tidak dinyatakan & GridSearchCV 5-fold;
+- anggaran tidak dinyatakan & Seed 42;
+- uji tidak dinyatakan & Tidak citetdal2026 & 14 algoritma & Split tidak dinyatakan;
+- 10-fold untuk perbandingan awal & Randomized-SearchCV 5-fold;
+- jumlah iterasi tidak dinyatakan & Tidak dinyatakan & Tidak dinyatakan midrule Studi ini & Dummy, linear, ridge, SVR, RF, XGBoost, MLP (rata-rata 5 seed), EBM & Holdout 80:20, RCV 10 × 3, LOSO 12 bentuk;
+- nested & Randomized-SearchCV 20 × 5 lipatan dalam, sama untuk semua model & Seed 42;
+- begintable[t] centering captionJenis celah pada ENB2012 dan statusnya dalam studi ini.
+- labeltab:celah footnotesize renewcommandarraystretch1.15 begintabular@>raggedrightarraybackslashp0.13textwidth>raggedrightarraybackslashp0.43textwidth>raggedrightarraybackslashp0.39textwidth@ toprule Jenis & Celah & Status dalam studi ini midrule Metodologis (
+- & Ditutup oleh protokol tiga skema dengan tuning setara (H1, H2, H5).
+- & Sebagian (H3).
+- Populasi & ENB2012 adalah 12 bentuk hasil simulasi satu alat (Ecotect).
+- & Sebagian (H4).
+- ukuran sampel efektif untuk generalisasi antar bentuk adalah 12, bukan 768.
+- menurut pencarian kami (dua sesi pencarian web dan 10 studi eksperimen ENB2012 yang dibuka pada 15 Desember 2026), tidak ada studi yang menyatakan validasi per bentuk (leave-one-shape-out atau GroupKFold) untuk membandingkan beberapa keluarga model dengan angg
+- citetyosephine2026 sudah menyebut risikonya dan mengusulkan validasi berkelompok sebagai pekerjaan lanjutan;
+- baca 10 PDF itu sendiri, baca Tsanas dan Xifara (2012), dan ulangi pencarian di Google Scholar atau Scopus dengan kueri di docs/03_search_log.md beserta sinonimnya.
+- sectionData dan metode labelsec:metode subsectionData labelsec:data Kami memakai dataset Energy Efficiency dari UCI Machine Learning Repository citepuci2012, yang dibuat oleh citettsanas2012 dan di sini disebut ENB2012.
+- Menurut halaman UCI, dataset ini berisi 768 sampel dan delapan fitur dari 12 bentuk bangunan berbeda yang disimulasikan di Ecotect, tanpa nilai hilang.
+- artikel asli citettsanas2012 belum kami baca (Bagian refsec:keterbatasan).
+- Delapan fiturnya adalah kekompakan relatif (X_1, RC), luas permukaan (X_2), luas dinding (X_3), luas atap (X_4), tinggi total (X_5, H), orientasi (X_6, empat nilai), luas kaca (X_7;
+- 0, 0,10, 0,25, atau 0,40), dan distribusi kaca (X_8;
+- 0 sampai 5).
+- Targetnya beban pemanas (Y1) dan beban pendingin (Y2), dimodelkan secara terpisah.
+- Pada berkas yang kami pakai ada 12 kombinasi X_1 sampai X_5, dan kami menyebutnya bentuk.
+- (Halaman UCI memakai kata "bentuk" untuk 12 bentuk dasar dan, di kalimat lain, untuk 768 konfigurasi;
+- di sini hanya 12 kombinasi itu yang kami sebut bentuk.) Tiap bentuk muncul tepat 64 kali, yaitu empat orientasi × 16 kombinasi luas dan distribusi kaca, dan nilai X_1 sampai X_5 tidak berubah di dalam satu bentuk.
+- Setiap nilai RC hanya dimiliki satu bentuk, sehingga kami menamai bentuk dengan RC dan tingginya, misalnya "RC 0,79 (H 7,0)" (Tabel reftab:bentuk).
+- 0 baris duplikat penuh, 0 baris dengan fitur kembar, dan hanya 586 nilai Y1 serta 636 nilai Y2 yang unik dari 768 baris.
+- begintable[t] centering captionDua belas bentuk pada ENB2012.
+- X_1 sampai X_5 tetap di dalam satu bentuk dan tiap bentuk punya 64 baris.
+- tinggi total (X_5).
+- Dua kolom terakhir adalah rerata beban dari 64 baris tiap bentuk (dihitung dari berkas data).
+- labeltab:bentuk small setlengthtabcolsep3.5pt inputtabel/tab_bentuk endtable subsectionTiga skema validasi labelsec:skema Kami membandingkan tiga skema memakai kode, model, dan anggaran tuning yang sama.
+- labeltab:peran small renewcommandarraystretch1.15 begintabular@>raggedrightarraybackslashp0.27textwidth>raggedrightarraybackslashp0.2textwidth>raggedrightarraybackslashp0.27textwidth>raggedrightarraybackslashp0.2textwidth@ toprule Skema & Latih & Validasi (mem
+- 30 lipatan Leave-one-shape-out (LOSO) & 11 bentuk (704 baris) & GroupKFold(5) atas 11 bentuk itu & 1 bentuk (64 baris) per lipatan;
+- 12 lipatan bottomrule endtabular endtable Skema holdout dan RCV tidak mencegah baris saudara, yaitu baris dari bentuk yang sama dengan orientasi atau kaca yang berbeda.
+- beginequation RMSE_textpooled=sqrtfrac1Nsum_i=1^Nbigl(hat y_i-y_ibigr)^2, labeleq:rmse endequation dengan N=154 pada holdout dan N=768 pada LOSO.
+- MAE dan R^2 per lipatan juga dicatat.
+- labeleq:gap endequation Bila G_m≈ 1, skor split acak cukup mewakili kinerja pada bentuk baru.
+- MSE bentuk itu terurai menjadi beginequation mathrmMSE_g=underbracebar e_g^2_textpergeseran tingkat+underbracefrac1n_gsum_iin gbigl(e_i-bar e_gbigr)^2_textragam di dalam bentuk,qquad n_g=64.
+- labeleq:dekomposisi endequation Karena kedua belas bentuk sama besar, RMSE_textLOSO^2 sama dengan rata-rata mathrmMSE_g antar bentuk.
+- Bagian pergeseran tingkat adalah sum_gbar e_g^2big/sum_gmathrmMSE_g, dan RMSE di dalam bentuk adalah akar rata-rata suku kedua.
+- rata-rata data latih (dummy), regresi linear, ridge, SVR berkernel RBF, random forest citepbreiman2001, XGBoost citepchen2016, MLP (model jaringan saraf), dan Explainable Boosting Machine (EBM;
+- citealplou2013,nori2019).
+- Implementasi memakai scikit-learn citeppedregosa2011, XGBoost, dan interpret.
+- 20 percobaan, skor RMSE rata-rata lima lipatan dalam, seed 42.
+- Anggaran 20 × 5 itu sama untuk semua model.
+- Seed yang tetap membuat daftar 20 kandidat sama pada semua lipatan luar untuk model yang sama (dampaknya dibahas di Bagian refsec:keterbatasan).
+- XGBoost mencari tujuh hyperparameter dalam 20 percobaan, ridge hanya satu.
+- StandardScaler untuk X_1 sampai X_5 dan X_7, dan one-hot untuk X_6 dan X_8.
+- Random forest memakai 300 pohon.
+- XGBoost memakai tree_method="hist" dengan n_jobs=1 per model.
+- MLP memakai max_iter=1000 dan early stopping (15% baris latih sebagai validasi, kesabaran 20 iterasi).
+- EBM memakai fitur mentah (X_6 dan X_8 sebagai nominal), outer_bags=4, max_rounds=3000, dan interactions=0.
+- Pada LOSO, lipatan dalam memakai GroupKFold atas 11 bentuk, sehingga baris bentuk yang sama tidak berada di data latih dan validasi sekaligus.
+- Y1 dan Y2 dimodelkan terpisah, dan fitur hanya X_1 sampai X_8.
+- validasi silang acak 10 lipatan dan LOSO;
+- tiga permutasi per kombinasi), dan R^2 pooled rata-rata ternyata negatif, antara -0,02 dan -0,31, sebagaimana mestinya bila tidak ada kebocoran;
+- pada LOSO, early stopping MLP memakai 15% baris acak dari data latih, dan baris itu satu bentuk dengan baris latih lainnya.
+- 12 blok pada LOSO (satu bentuk per blok) dan 30 blok pada RCV.
+- Perbandingan antar tujuh model lain memakai uji Friedman, lalu uji berpasangan untuk 21 pasangan per target.
+- di sana kami memakai uji-t terkoreksi citetnadeau2003 pada MSE per lipatan, dan hasilnya kami tandai indikatif, karena koreksi itu hanya sebagian.
+- Semua p berpasangan dikoreksi dengan prosedur Holm citepholm1979, per target dan per skema citep[uraian umum perbandingan banyak model:
+- ][]demsar2006.
+- Jackknife membuang satu bentuk dari 12 lalu menghitung ulang peringkat.
+- Bootstrap klaster mengambil ulang 12 bentuk dengan pengembalian (5.000 ulangan) dan menghitung RMSE pooled setiap model;
+- interval 95% diambil dari persentil 2,5 dan 97,5, dan "peluang terbaik" adalah proporsi ulangan tempat model itu punya RMSE terendah.
+- RMSE holdout diberi interval bootstrap atas 154 baris uji (2.000 ulangan) karena ukuran uji yang kecil.
+- labeltab:aturan small renewcommandarraystretch1.15 begintabular@>raggedrightarraybackslashp0.06textwidth>raggedrightarraybackslashp0.88textwidth@ toprule & Aturan midrule H1 & Terpenuhi bila model dengan RMSE RCV terendah punya G_m≥ 3 pada kedua target.
+- H2 & "Peringkat berubah" bila pemenang RCV berbeda dari pemenang LOSO dan τ Kendall (RCV, LOSO) <0,5 pada kedua target.
+- H3 & "A lebih baik daripada B" pada LOSO hanya bila p Wilcoxon–Holm <0,05.
+- Bila tidak, tulis "tidak dapat dibedakan pada 12 bentuk".
+- H4 & Sebut galat LOSO terbaik dan kisaran antar bentuk;
+- H5 & "Didominasi beberapa bentuk" bila pemimpin berganti pada jackknife atau interval antar bentuk sangat lebar.
+- satu run untuk tujuh model pada holdout dan LOSO (Run A), satu run untuk lima model pada RCV (Run B1), dan empat run tambahan (P1 sampai P4) untuk RF dan MLP pada RCV serta EBM pada ketiga skema.
+- Hasilnya digabung menjadi 688 baris hasil (16 holdout, 192 LOSO, 480 RCV;
+- Metrik utama (RMSE pooled per target) ditetapkan secara tertulis pada 15 Desember 2026.
+- Hipotesis H1 sampai H5 disusun setelah Run A dan B1 terlihat, jadi untuk model yang sudah terlihat pada saat itu hipotesis tersebut bersifat eksploratif.
+- Aturan keputusan pada Tabel reftab:aturan ditulis pada 15 Desember 2026, setelah Run A dan B1 terlihat dan sebelum hasil RCV untuk RF dan MLP serta seluruh hasil EBM terlihat;
+- bukti waktunya adalah riwayat commit docs/01_research_gap_dan_klaim.md tanggal commit dari GitHub.
+- Semua angka berasal dari 688 baris hasil gabungan di results/hasil_gabungan/;
+- subsectionH1:
+- skor split acak dan kinerja pada bentuk baru labelsec:h1 Tabel reftab:skor memuat RMSE pooled setiap model pada tiga skema, dan Gambar reffig:gap menggambarkan perpindahan dari RCV ke LOSO.
+- Pada LOSO galat XGBoost menjadi 5,875 dan 6,130, yaitu naik 17,82 kali (Y1) dan 8,85 kali (Y2), jauh di atas ambang 3 pada aturan H1.
+- Dalam R^2, XGBoost turun dari 0,999 ke 0,660 pada Y1 dan dari 0,995 ke 0,584 pada Y2, dan MLP pada Y1 turun dari 0,998 ke -0,495, lebih buruk daripada menebak rata-rata.
+- labeltab:skor small setlengthtabcolsep4.5pt inputtabel/tab_skor endtable beginfigure[t] centering includegraphics[width=0.8textwidth]fig1_randomcv_vs_loso.png captionRMSE pooled tiap model pada split acak (RCV, titik terang) dan pada LOSO (titik gelap), skala 
+- labelfig:gap endfigure Satu holdout 80:20 memberi gambaran hampir sama dengan 30 lipatan acak (XGBoost Y1:
+- Karena ujinya hanya 154 baris, interval bootstrap 95% untuk RMSE holdout XGBoost Y1 adalah [0,313;
+- Aturan H1 terpenuhi.
+- pada ENB2012, skor split acak bukan indikator kinerja pada bentuk bangunan baru.
+- subsectionH2:
+- peringkat model berubah labelsec:h2 Menurut RMSE pooled, pemenang RCV adalah XGBoost pada kedua target, sedangkan pemenang LOSO adalah SVR pada Y1 dan EBM pada Y2.
+- Pemenang Y2 karena itu bergantung pada metrik, dan kami selalu menyebut metrik yang dipakai.
+- Tabel reftab:tau), di bawah ambang 0,5.
+- Aturan H2 terpenuhi.
+- dengan tujuh model, τ=-0,33 tidak berbeda nyata dari nol.
+- labeltab:tau small inputtabel/tab_tau endtable beginfigure[t] centering includegraphics[width=0.82textwidth]fig2_peringkat.png captionPeringkat model menurut RMSE pooled pada RCV (kiri) dan LOSO (kanan), tujuh model tanpa dummy;
+- 1 adalah terbaik.
+- Linear dan ridge hampir identik pada RCV (selisih RMSE <0,001), jadi urutan keduanya di sisi kiri tidak bermakna.
+- labelfig:peringkat endfigure subsectionH3:
+- tidak ada model yang terbukti lebih baik pada LOSO labelsec:h3 Pada LOSO, uji Friedman atas tujuh model dengan 12 bentuk sebagai blok tidak menolak kesetaraan:
+- begintable[t] centering captionRata-rata peringkat per model (1 = terbaik, menurut RMSE per lipatan) dan p uji Friedman.
+- Pada RCV, ke-30 blok tidak independen, sehingga p-nya indikatif.
+- pada LOSO, perbedaan antar model tidak dapat dibedakan dengan 12 bentuk.
+- Dengan 12 blok, uji Wilcoxon hanya dapat mendeteksi selisih yang konsisten di hampir semua bentuk, dan koreksi Holm atas 21 pasangan memperberat syaratnya;
+- subsectionH4:
+- galat yang wajar pada bentuk baru dan biayanya labelsec:h4 Galat LOSO terbaik adalah 4,248 untuk Y1 (SVR) dan 4,256 untuk Y2 (EBM), sekitar 39% dan 41% dari galat dummy (Tabel reftab:top3).
+- Dengan kata lain, model terbaik memangkas galat sekitar 60% dibandingkan menebak rata-rata, tetapi nilainya masih jauh di atas galat 0,3 sampai 0,7 yang dilaporkan oleh split acak.
+- CI 95%:
+- interval bootstrap antar bentuk (5.000 ulangan).
+- nilai terkecil dan terbesar di antara 12 bentuk.
+- labeltab:top3 small inputtabel/tab_top3 endtable labelsec:biaya Biaya komputasi berbeda jauh (Tabel reftab:model).
+- subsectionH5:
+- dominasi beberapa bentuk dan stabilitas peringkat labelsec:h5 Jackknife.
+- Bila satu bentuk dibuang dari 12 dan peringkat dihitung ulang, pemimpin berganti pada 6 dari 12 pembuangan pada Y1 (SVR digantikan ridge atau EBM) dan pada 1 dari 12 pada Y2 (EBM digantikan SVR ketika RC 0,76 (H 7,0) dibuang).
+- Lebar interval 95% pada RMSE pooled model terbaik adalah 3,3 (Y1) dan 3,8 (Y2), atau 78% dan 88% dari nilai RMSE-nya.
+- Dua bentuk saja, RC 0,79 dan RC 0,82 (keduanya H 7,0), menyumbang sebagian besar galat kuadrat LOSO pada banyak model (Tabel reftab:konsentrasi).
+- Gambar reffig:bentuk menunjukkan bahwa semua model non-dummy punya RMSE sekurang-kurangnya 5 pada kedua bentuk itu untuk kedua target.
+- begintable[t] centering captionBagian galat kuadrat LOSO yang berasal dari dua bentuk saja, RC 0,79 dan RC 0,82 (keduanya H 7,0).
+- Bila galat merata, bagian dua dari 12 bentuk itu 16,7%.
+- labeltab:konsentrasi small inputtabel/tab_konsentrasi endtable Aturan H5 terpenuhi:
+- beginfigure[p] centering includegraphics[height=0.82textheight,keepaspectratio]fig3_rmse_per_bentuk.png captionRMSE LOSO tiap model pada tiap bentuk yang ditahan (64 baris per sel), dengan dummy sebagai acuan.
+- labeltab:keputusan small renewcommandarraystretch1.15 begintabular@>raggedrightarraybackslashp0.05textwidth>raggedrightarraybackslashp0.62textwidth>raggedrightarraybackslashp0.27textwidth@ toprule & Hasil & Keputusan midrule H1 & XGBoost (RMSE RCV terendah):
+- H2 & Pemenang RCV:
+- SVR (Y1), EBM (Y2) menurut RMSE pooled.
+- τ=-0,33 pada kedua target.
+- H3 & Friedman LOSO p=0,448 dan 0,195;
+- H4 & Galat LOSO terbaik 4,248 (SVR, Y1) dan 4,256 (EBM, Y2), sekitar 39% dan 41% galat dummy;
+- H5 & Pemimpin berganti pada 6 dari 12 pembuangan bentuk (Y1) dan 1 dari 12 (Y2);
+- pada split acak, baris dari bentuk yang sama muncul di data latih dan data uji, dan karena X_1 sampai X_5 tetap di dalam satu bentuk, mengenali bentuk sama dengan mengetahui tingkat bebannya.
+- Semua model non-dummy menaksir RC 0,82 terlalu tinggi (bias rata-rata +5,0 sampai +9,5 pada Y1 dan +6,2 sampai +10,8 pada Y2) dan RC 0,79 terlalu rendah (-7,4 sampai -12,7 pada Y1 dan -7,8 sampai -12,2 pada Y2).
+- Pada RC 0,82, dummy bahkan lebih baik daripada semua model:
+- Karena RC 0,82 terletak di antara bentuk lain pada sumbu RC, penjelasan "model tidak bisa mengekstrapolasi" saja tidak cukup.
+- Dugaan yang lebih dekat ke data adalah bahwa 12 bentuk hanya memberi 12 titik tingkat, dan fungsinya dari satu bentuk ke bentuk lain tidak mulus.
+- simpangan baku antar lima seed pada RMSE rata-rata lipatan LOSO Y1 adalah 1,79 (terkecil 6,27, terbesar 10,64).
+- Untuk setiap bentuk g kami menyisihkan 16 baris uji acak dari bentuk itu.
+- Data latih adalah 11 bentuk lain (704 baris) ditambah m baris dari 48 baris sisa bentuk g, dengan min0,2,6,12,24,48 (himpunan bersarang).
+- Percobaan diulang dua kali dengan undian baris yang berbeda, jadi ada 384 baris uji per model, target, dan m.
+- Pada m=0 prediksinya harus sama dengan prediksi LOSO utama, dan memang sama:
+- selisih terbesar 5,7×10^-13 pada linear, ridge, dan SVR, serta 1,9×10^-6 pada XGBoost (prediksi XGBoost disimpan sebagai float32 dengan delapan angka penting).
+- begintable[t] centering captionRMSE pada 16 baris uji per bentuk (384 baris uji gabungan) menurut jumlah baris saudara m di data latih.
+- jumlah bentuk (dari 12) yang RMSE-nya lebih rendah pada m=48 daripada pada m=0.
+- labeltab:e1 small setlengthtabcolsep4pt inputtabel/tab_e1 endtable Pada semua delapan pasangan model dan target, RMSE membaik pada 12 dari 12 bentuk ketika m naik dari 0 ke 48 (Tabel reftab:e1).
+- Rasio RMSE m=48 terhadap m=0 adalah 0,09 (interval bootstrap 95% antar bentuk [0,06;
+- hanya empat model, dua ulangan, dan 16 baris uji per bentuk;
+- subsectionImplikasi untuk pelaporan dan pemakaian labelsec:implikasi Pertama, bila data berasal dari beberapa kelompok yang berbagi fitur, seperti 12 bentuk di sini, laporan sebaiknya memuat skor validasi per kelompok di samping skor split acak, dan menyebut j
+- pada data ini, model terbaik di split acak (XGBoost) tidak lagi unggul pada LOSO, dan 12 bentuk tidak cukup untuk memilih penggantinya.
+- Ketiga, bagi perancang yang memakai model pengganti pada bentuk baru, galat terbaik sekitar 4,25 (sekitar 40% galat prediksi rata-rata) adalah angka yang lebih relevan daripada 0,3 sampai 0,7 dari split acak.
+- subsectionKewajaran terhadap penelitian lain labelsec:kewajaran Skor split acak kami berada pada kisaran studi lain yang memakai ENB2012.
+- XGBoost kami mendapat RMSE pemanasan 0,330 pada RCV, sedangkan model terbaik studi lain melaporkan 0,34 sampai 0,60 citepdal2026,atici2025,yosephine2026,alazazi2026.
+- Salah satu di antaranya citepatici2025 menyebut bahwa penerapan pada bangunan nyata memerlukan validasi pada data empiris, dan satu lagi citepyosephine2026 mengakui dalam keterbatasannya bahwa validasi silang acak dapat menaruh konfigurasi yang berdekatan di d
+- sectionKeterbatasan labelsec:keterbatasan beginenumerate item Hanya 12 bentuk.
+- Ukuran sampel efektif untuk "bentuk baru" adalah 12, bukan 768.
+- ENB2012 adalah data simulasi dari satu alat (Ecotect) dengan desain diskret, 12 bentuk × 64 variasi.
+- Semua model diberi 20 percobaan acak × 5 lipatan dalam.
+- Karena seed pencarian tetap, daftar 20 kandidat sama pada semua lipatan;
+- SVR, misalnya, memilih kombinasi yang sama (C=625, γ=0,266, ε=0,0854) pada 60 dari 60 fit RCV, sehingga "tuning" di sana memilih di antara 20 titik, bukan menghaluskan.
+- Pada LOSO hanya ada 12 blok, jadi Wilcoxon hanya mendeteksi selisih yang konsisten pada hampir semua bentuk.
+- item Satu seed untuk pembagian data dan pencarian (seed 42).
+- Pemenang LOSO pada Y2 adalah EBM menurut RMSE pooled dan SVR menurut rata-rata peringkat Friedman.
+- Pada RCV, linear dan ridge hampir identik (selisih RMSE <0,001), jadi urutan keduanya di sana tidak bermakna.
+- Uji saudara (Bagian refsec:saudara) hanya mencakup empat model, dua ulangan, dan 16 baris uji per bentuk.
+- H1 sampai H5 disusun setelah Run A dan B1 terlihat, dan aturan keputusan baru ditulis setelah itu (Bagian refsec:pelaksanaan).
+- Pencarian hanya lewat web umum, semua studi dibaca lewat ringkasan alat dan bukan oleh manusia, dan untuk citetdal2026 hanya abstraknya yang tersedia.
+- Artikel asli citettsanas2012 belum dibaca.
+- endenumerate begintable[t] centering captionHyperparameter yang nilai terpilihnya jatuh di 5% terluar rentang pencarian (dari 86 fit per model:
+- Rujukan umum untuk mendokumentasikan studi AI di bidang bangunan adalah citethong2026.
+- Tabel reftab:lingkungan merangkum lingkungannya, bersama lingkungan mesin lain yang dipakai untuk pemeriksaan ulang pada Bagian refsec:e2.
+- numpy 2.1.3, pandas 2.3.3, scikit-learn 1.6.1, XGBoost 3.4.1, dan interpret 0.7.8.
+- kode benchmark tidak memakai GPU, XGBoost memakai tree_method="hist" dengan n_jobs=1, dan jumlah thread pustaka numerik (OpenMP, OpenBLAS, MKL, NumExpr) disetel ke satu secara bawaan.
+- selisih 0).
+- begintable[t] centering captionLingkungan hasil utama dan lingkungan pemeriksaan ulang (Bagian refsec:e2).
+- Run A dan B1 memakai benchmark.py versi awal (SHA-256 berawalan 01eb3a0d8635);
+- Versi pustaka tiap run P1 sampai P4 tidak diperiksa satu per satu, karena hanya keluaran gabungan yang diunduh;
+- 43 split (1 holdout, 12 LOSO, 30 RCV) yang muncul di dua folder sama persis, dan 86 baris dummy ganda memberi RMSE, MAE, dan R^2 yang identik.
+- labeltab:run small renewcommandarraystretch1.15 begintabular@>raggedrightarraybackslashp0.1textwidth>raggedrightarraybackslashp0.45textwidth>raggedrightarraybackslashp0.2textwidthr@ toprule Run & Model & Skema & Baris midrule A & dummy, linear, ridge, SVR, RF,
+- EBM pada holdout dan LOSO (P3) serta RCV (P4);
+- dummy ikut di tiap run & sesuai model & 292 bottomrule endtabular endtable subsectionPerintah untuk mengulang labelsec:perintah Dari akar repositori, dengan versi pustaka di requirements.txt dan berkas data ENB2012_data.csv:
+- small beginverbatim pip install -r requirements.txt python run.py –data ENB2012_data.csv –preset full –out hasil python merge_runs.py results # gabung beberapa run python verify_results.py results python make_tables.py –results results/hasil_gabungan –runs res
+- Pada Kaggle, pekerjaan itu dibagi ke notebook preset P1 sampai P4.
+- subsectionPemeriksaan ulang di mesin lain (sebagian) labelsec:e2 Untuk menguji apakah orang lain memperoleh angka yang sama, kami menjalankan ulang lima model (dummy, linear, ridge, SVR, XGBoost) pada holdout dan LOSO di mesin lain, dengan lingkungan virtual b
+- Hasilnya 130 tugas tanpa galat (Tabel reftab:e2).
+- labeltab:e2 small inputtabel/tab_e2 endtable Batasnya perlu disebut.
+- Data yang dipakai adalah salinan GitHub elchuzade/energy_efficiency_dataset (energy.xlsx, SHA-256 0089fcffc1415e41ldots), bukan berkas yang dipakai hasil utama.
+- baris berindeks 30 pada Y1 bernilai 6,366 di salinan GitHub dan 6,37 pada hasil utama.
+- cek nilai sel ini (Y1, baris indeks 30) pada berkas UCI asli.
+- Data berasal dari UCI Machine Learning Repository citepuci2012;
+- hasil utama membaca ENB2012_data.csv dari salinan dataset Kaggle tim.
+- SHA-256 ENB2012_data.csv dan sumber aslinya.
+- sha256sum ENB2012_data.csv (Linux/Mac) atau Get-FileHash ENB2012_data.csv -Algorithm SHA256 (PowerShell).
+- Sebagai sidik jari tambahan, 768 nilai y di preds.csv punya 586 nilai Y1 unik (rata-rata 22,307;
+- sectionKesimpulan labelsec:kesimpulan Kami membandingkan delapan model regresi pada ENB2012 dengan anggaran tuning yang sama di bawah tiga skema validasi, termasuk validasi yang menahan satu bentuk bangunan utuh (LOSO).
+- Galat XGBoost, model terbaik pada split acak, naik 17,8 kali (Y1) dan 8,85 kali (Y2) pada LOSO, dan ketujuh model non-dummy naik 1,45 sampai 27,07 kali.
+- item Peringkat model berubah, dan pada 12 bentuk tidak ada model yang terbukti lebih baik.
+- Kendall τ=-0,33 antara RCV dan LOSO;
+- tidak satu pun dari 42 pasangan berbeda nyata pada LOSO setelah koreksi Holm.
+- Uji eksploratif menunjukkan dua baris saudara saja menurunkan RMSE XGBoost sekitar 63% pada Y1.
+- endenumerate Dengan kata lain, pada ENB2012 skor split acak menjawab pertanyaan interpolasi di dalam kisi desain, bukan pertanyaan generalisasi ke bentuk baru.
+- Temuan ini terbatas pada 12 bentuk hasil simulasi, satu seed, dan anggaran tuning kecil dengan beberapa hyperparameter di tepi rentang.
+- sectionRuang pencarian hyperparameter dan nilai terpilih labelapp:tuning setcountertable0 Tabel reftab:tuning dan reftab:tuning2 memuat ruang pencarian setiap model yang dituning dan nilai terpilih pada lipatan luar LOSO (24 fit:
+- 12 lipatan × 2 target) dan RCV (60 fit:
+- 30 lipatan × 2 target).
+- begintable[!t] centering captionRuang pencarian dan nilai terpilih, bagian 1:
+- labeltab:tuning scriptsize renewcommandarraystretch1.1 inputtabel/tab_tuning_a endtable begintable[!t] centering captionRuang pencarian dan nilai terpilih, bagian 2:
+- labeltab:tuning2 scriptsize renewcommandarraystretch1.1 inputtabel/tab_tuning_b endtable sectionLog penggunaan AI labelapp:log setcountertable0 Tabel reftab:log mencatat penggunaan AI selama pekerjaan ini, sesuai aturan dosen bahwa keluaran AI tidak diterima a
+- labeltab:log scriptsize renewcommandarraystretch1.15 begintabular@>raggedrightarraybackslashp0.09textwidth>raggedrightarraybackslashp0.27textwidth>raggedrightarraybackslashp0.4textwidth>raggedrightarraybackslashp0.17textwidth@ toprule Tanggal & Tugas & Verifik
+- yang harus diisi tim & Disunting oleh midrule Des 2026 & Mencari research gap dan literatur;
+- tabel literatur awal & Sebagian dicek ke halaman sumber pada 15 Des.
+- siapa yang membaca PDF & Des 2026 & Menulis benchmark.py, analyze.py, sanity_checks.py, run.py, notebook Kaggle, make_tables.py, sensitivity.py & Diuji pada data sintetis (determinisme, resume, penggabungan);
+- Run A dan B1 pada data asli tanpa galat;
+- B1 dicocokkan ulang dengan preds.csv.
+- siapa yang membaca kode & 14–15 Des 2026 & Menafsirkan hasil Run A dan B1 & Penjelasan "pohon tidak bisa mengekstrapolasi" ternyata hipotesis dan tidak didukung tabel per bentuk;
+- dikoreksi di docs/01.
+- & – 15 Des 2026 & Draf gap, klaim, protokol, dan gambar pipeline & angka dicek ke results.csv? sitasi dicek ke PDF? bahasa disunting oleh siapa? & 15 Des 2026 & Pencarian literatur ulang (7 kueri) dan membuka 4 halaman tambahan & PDF dibaca oleh siapa & 16 Des
+- P1–P4 dijalankan tim di Kaggle tanpa galat.
+- Perkiraan waktu EBM salah dan dikoreksi 19 Des.
+- siapa yang membaca kode & 19 Des 2026 & Menggabung run (688 baris), memeriksa ulang dari preds.csv, tabel dan sensitivitas & Dicocokkan independen oleh verify_results.py.
+- siapa yang menjalankan ulang dan mencocokkan angka & 19 Des 2026 & docs/04, bias_decomposition.py, make_figures.py, tiga gambar & Angka dihitung dari CSV oleh skrip.
+- angka dicek ke results.csv? bahasa disunting oleh siapa? & 21 Des 2026 & Dua analisis tambahan:
+- uji saudara (E1) dan pemeriksaan ulang di mesin lain (E2) & Angka dari skrip di paper/bukti_tambahan/;
+- E1 dijalankan ulang dan menghasilkan berkas yang sama.
+- siapa yang menjalankan ulang & 23 Des 2026 & Menyusun laporan ini (LaTeX), tabel otomatis dari CSV, dan skrip pemeriksa angka & Tabel dibuat dari CSV;
+- siapa yang menyunting dan memeriksa sitasi di PDF & 23 Des 2026 & Pemeriksaan ulang 21 referensi dan isi Tabel reftab:pustaka lewat web & Metadata, DOI, dan isi tiap studi dicocokkan ke halaman atau PDF sumber lewat alat peringkas halaman;

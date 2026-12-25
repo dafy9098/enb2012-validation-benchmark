@@ -1,0 +1,6 @@
+linear selesai 3 detik
+ridge selesai 5 detik
+svr selesai 12 detik
+xgb selesai 26 detik
+cek-diri per model: maks |y_pred(m=0) - y_pred LOSO studi utama| = {'linear': 4.263256414560601e-14, 'ridge': 2.2737367544323206e-13, 'svr': 5.737632591262809e-13, 'xgb': 1.8664550793801027e-06}
+(preds.csv menyimpan prediksi XGBoost sebagai float32 dengan 8 angka penting, jadi selisih ~1e-6 untuk XGBoost berasal dari pembulatan penyimpanan)

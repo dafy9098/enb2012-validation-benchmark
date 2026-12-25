@@ -1,0 +1,49 @@
+Folder gabungan: results/hasil_gabungan | folder mentah: hasil_a, hasil_b1, hasil_p1p4
+Baris data: 768; bentuk: 12
+
+== 1. results.csv ==
+[LULUS] baris error di results.csv gabungan: 0
+[LULUS] tidak ada kunci (skema, ulangan, fold, target, model) ganda
+scheme  holdout  loso  randomcv
+model                          
+dummy         1    12        30
+ebm           1    12        30
+linear        1    12        30
+mlp           1    12        30
+rf            1    12        30
+ridge         1    12        30
+svr           1    12        30
+xgb           1    12        30
+[LULUS] cakupan holdout: tiap model punya 1 fold
+[LULUS] cakupan loso: tiap model punya 12 fold
+[LULUS] cakupan randomcv: tiap model punya 30 fold
+   baris mentah per folder: hasil_a=182, hasil_b1=300, hasil_p1p4=292; ganda dibuang: 86
+[LULUS] baris mentah 774 - ganda 86 = 688 sama dengan baris gabungan 688
+
+== 2. preds.csv ==
+[LULUS] tidak ada baris prediksi ganda (51616 baris)
+[LULUS] tiap (skema, ulangan, target, model): tiap baris data muncul paling banyak sekali
+[LULUS] loso: tiap (ulangan, target, model) menutupi 768 baris tepat sekali
+[LULUS] randomcv: tiap (ulangan, target, model) menutupi 768 baris tepat sekali
+[LULUS] holdout: tiap (target, model) menutupi 154 baris uji
+[LULUS] y_true sama untuk semua model pada baris yang sama
+
+== 3. RMSE, MAE, R2 per fold dari preds.csv vs results.csv ==
+[LULUS] tiap baris results.csv punya prediksi (688 baris)
+[LULUS] rmse: 688 dari 688 baris cocok, selisih maksimum 1.21e-07
+[LULUS] mae: 688 dari 688 baris cocok, selisih maksimum 1.26e-07
+[LULUS] r2: 688 dari 688 baris cocok, selisih maksimum 1.99e-07
+
+== 4. RMSE dan R2 pooled vs summary.csv ==
+[LULUS] tiap baris summary.csv punya padanan (48 baris)
+[LULUS] pooled RMSE (randomcv: per ulangan lalu dirata-rata): selisih maksimum 1.78e-15
+[LULUS] pooled R2: selisih maksimum 1.11e-16
+[LULUS] pooled RMSE LOSO = akar rata-rata RMSE^2 per bentuk (12 bentuk sama besar): selisih maksimum 6.42e-09
+
+== 5. Konsistensi antar folder mentah ==
+[LULUS] hasil_a vs hasil_p1p4: 26 fold sama (dummy); selisih rmse/mae/r2 = 0.0e+00/0.0e+00/0.0e+00; selisih y_pred maks 3.6e-15, y_true 0.0e+00 (1844 prediksi)
+[LULUS] hasil_a vs hasil_p1p4: indeks latih/uji identik pada 13 dari 13 split yang sama
+[LULUS] hasil_b1 vs hasil_p1p4: 60 fold sama (dummy); selisih rmse/mae/r2 = 0.0e+00/0.0e+00/0.0e+00; selisih y_pred maks 3.6e-15, y_true 0.0e+00 (4608 prediksi)
+[LULUS] hasil_b1 vs hasil_p1p4: indeks latih/uji identik pada 30 dari 30 split yang sama
+
+RINGKASAN: semua pemeriksaan lulus
